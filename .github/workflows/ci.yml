@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+    paths-ignore: ["**/*.md", "public/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  ONE_VERSION: 3.14.0
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/bin/one
+            ~/.one/native
+            ~/.bun/install/cache
+          key: one-${{ runner.os }}-${{ env.ONE_VERSION }}-${{ hashFiles('bun.lock') }}
+          restore-keys: one-${{ runner.os }}-${{ env.ONE_VERSION }}-
+      - name: Install One
+        run: |
+          [ -x ~/.local/bin/one ] || curl -fsSL https://onestack.dev/install.sh | ONE_NO_MODIFY_PATH=1 sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run guard
+      - run: bun run check
+      - run: bun run test

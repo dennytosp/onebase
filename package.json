@@ -1,0 +1,36 @@
+{
+  "name": "onebase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.2",
+  "engines": {
+    "bun": ">=1.4.2"
+  },
+  "imports": {
+    "#core": "./src/core/index.ts",
+    "#home": "./src/home/index.ts",
+    "#math": "./src/core/motion/physics.ts",
+    "#features": "./src/features/registry.ts"
+  },
+  "scripts": {
+    "dev": "one dev",
+    "ios": "bun scripts/ios.ts dev",
+    "ios:release": "bun scripts/ios.ts release",
+    "check": "one check --target ios && tsc -p scripts",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "guard": "bun scripts/guard.ts",
+    "test": "bun test tests/unit && one test --platform ios",
+    "verify": "bun run lint && bun run guard && bun run check && bun run test"
+  },
+  "dependencies": {
+    "one": "3.14.0",
+    "typegpu": "0.12.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}

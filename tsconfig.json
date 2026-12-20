@@ -1,0 +1,4 @@
+{
+  "extends": "./.one/types/tsconfig/app.json",
+  "exclude": ["node_modules", "scripts", "tests/unit", ".one/native", "dist", "**/*.web.tsx"]
+}
