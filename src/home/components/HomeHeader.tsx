@@ -1,3 +1,4 @@
+import { brand } from '#brand'
 import { below, palette, space, type } from '#core'
 import { MorphMark } from './MorphMark'
 
@@ -25,7 +26,7 @@ export function HomeHeader({ count, waiting }: HomeHeaderProps) {
           {count === 1 ? '1 piece' : `${count} pieces`}, built with One
         </span>
       </div>
-      <h1 style={{ ...type.display, color: palette.white }}>onebase</h1>
+      <h1 style={{ ...type.display, color: palette.white }}>{brand.name}</h1>
     </header>
   )
 }

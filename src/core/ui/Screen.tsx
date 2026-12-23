@@ -11,12 +11,17 @@ type ScreenProps = {
   hero?: Box
 }
 
-/** The root of every feature: one viewport, clipped, no page scroll. */
+/**
+ * The root of every screen: one viewport, clipped, no page scroll. It is laid over whatever is
+ * there, because on the web and on a desktop a page is drawn after the screen it came from.
+ */
 export function Screen({ children, background = palette.ink, style, hero }: ScreenProps) {
   return (
     <main
       style={{
-        position: 'relative',
+        position: 'absolute',
+        left: 0,
+        top: 0,
         width: '100%',
         height: '100vh',
         overflow: 'hidden',
