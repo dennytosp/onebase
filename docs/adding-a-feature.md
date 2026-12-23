@@ -11,8 +11,8 @@
    bun scripts/art.ts ~/raw/<slug> <slug>
    ```
 
-3. **Create the folder** `src/features/<slug>` with `<Name>Screen.tsx`, `data.ts`, `theme.ts` and
-   `components/`.
+3. **Create the folder** `src/features/<slug>` with `<Name>Screen.tsx`, `use<Name>Screen.ts`, `data.ts`,
+   `theme.ts` and `components/`. All logic starts in the hook; the screen calls it and draws.
 4. **Add the route** `routes/<slug>/index.tsx`:
 
    ```tsx
@@ -32,6 +32,8 @@
 10. **Look at it on the smallest and the largest phone**, the open pages too. Layouts are pure functions of
     the window size, so add what must stay on the screen to `tests/unit/sizes.test.ts`, and the main path to
     `tests/small-phone.one.test.ts`.
+11. **Open it in a wide window** with `bun run web` and `bun run macos`, and drag the window smaller while its page
+    is open. A layout that is a share of the width needs a limit; [platforms](platforms.md) has the examples.
 
 ## Invisible layers take touches
 
@@ -45,4 +47,4 @@ area of a drag easily lies over a button.
 
 Delete `src/features/encore`, `routes/encore`, `public/art/encore`, its line in `registry.ts` and its rows in
 `CREDITS.md`. These tests walk through it and need another feature: `encore`, `arrival`, `snap`, `small-phone`,
-`unit/encore` and `unit/sizes`.
+`wide-window`, `unit/encore` and `unit/sizes`.

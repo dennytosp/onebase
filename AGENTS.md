@@ -1,7 +1,8 @@
 # onebase
 
 The base for apps built with [One](https://onestack.dev) 3: motion, theme, UI parts, rules and tests, taken from
-onemorph. iOS is the target; the bar is 120 fps. Read [design](docs/design.md) before drawing anything.
+onemorph. One code runs on iOS, the web and macOS. iOS comes first and sets the bar: 120 fps. Read
+[design](docs/design.md) before drawing anything.
 
 One 3 is not One 2, React Native or Vite. Look an API up in `.one/docs/` (created by `one dev` or
 `one check`) before using it.
@@ -13,8 +14,8 @@ One 3 is not One 2, React Native or Vite. Look an API up in `.one/docs/` (create
    open panel.
 2. **Animate transform and opacity.** Never animate `width`, `height`, `top`, `left`, `margin`,
    `filter` or `box-shadow` in a list or a gesture.
-3. **No file is longer than 250 lines.** Split a component, a hook or a data file before that.
-   `bun run guard` fails the build.
+3. **No file is longer than 250 lines**, and past 200 it is time to split a component, a hook or a data
+   file. `bun run guard` fails the build at 250.
 4. **Springs have names.** Use `springTo(to, 'snap')` from `#core`. Do not write stiffness numbers in
    a feature.
 5. **A feature is an island.** It imports from `#core`, `one/*` and its own folder. Two features
@@ -24,8 +25,12 @@ One 3 is not One 2, React Native or Vite. Look an API up in `.one/docs/` (create
    pictures, no brands, no copied layouts.
 7. **`motion` rotations are radians.** Write `deg(45)` from `#core`. CSS `transform` strings still
    take `deg`.
+8. **A screen has one hook.** `EncoreScreen.tsx` draws, `useEncoreScreen.ts` beside it holds all of its logic
+   and calls the other hooks. The screen itself calls nothing else, not even `useState`.
+9. **One code for every platform.** Lay out by the size of the window, never by the platform. A service of the
+   device goes into `src/core/platform`, a part that must differ into `Bar.macos.tsx` beside `Bar.tsx`.
 
-Details: [architecture](docs/architecture.md), [motion](docs/motion.md),
+Details: [architecture](docs/architecture.md), [platforms](docs/platforms.md), [motion](docs/motion.md),
 [performance](docs/performance.md), [adding a feature](docs/adding-a-feature.md).
 
 ## Code style
@@ -43,9 +48,12 @@ Details: [architecture](docs/architecture.md), [motion](docs/motion.md),
 
 ```text
 routes/                 one line per route, re-exporting a screen
+src/brand.ts            name, ids and colors of the app; change it here only
+src/Navigator.tsx       the home screen with the features over it, for every platform
 src/core/               shared motion, canvas, ui and theme; knows no feature
+src/core/platform/      the only place that knows what it runs on
 src/home/               the home screen and the launch
-src/features/<slug>/    one folder per feature
+src/features/<slug>/    one folder per feature: <Name>Screen.tsx, use<Name>Screen.ts, parts
 public/art/<slug>/      its artwork, made with scripts/art.ts
 tests/                  *.one.test.ts opens screens, unit/ tests pure functions
 ```
@@ -53,7 +61,8 @@ tests/                  *.one.test.ts opens screens, unit/ tests pure functions
 ## Before you open a pull request
 
 ```sh
-bun run verify         # lint, guard, types, unit and screen tests
+bun run verify         # lint, guard, types for all platforms, unit and screen tests
+bun run test:web       # the same screens in Chromium
 bun run ios:release    # compiled build on a simulator
 ```
 
