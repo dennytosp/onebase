@@ -1,22 +1,23 @@
 import { useInterpolate } from 'one/values'
 import { useMemo } from 'react'
-import { deg, Pressable, type, useHero, usePull } from '#core'
-import { nights } from '../data'
-import type { Encore } from '../hooks/useEncore'
+import { CLAMP, deg, Pressable, type, useHero, usePull } from '#core'
+import { type Act, nights } from '../data'
+import type { BoxOffice } from '../hooks/useBoxOffice'
 import { BUTTON, type EncoreLayout } from '../lib/layout'
 import { bars, GAP, halves, TICKET } from '../lib/ticket'
 import { colors } from '../theme'
 
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 const fill = { position: 'absolute', inset: 0 } satisfies One.CSSProperties
 const WHOLE = TICKET.main + TICKET.stub
 const CODE = 108
 const shapes = halves(TICKET)
 const code = bars(CODE)
 
+type TicketProps = { act: Act; boxOffice: BoxOffice; layout: EncoreLayout }
+
 /** Comes out of the button, tears along its line, and is put back by pulling it anywhere. */
-export function Ticket({ encore, layout }: { encore: Encore; layout: EncoreLayout }) {
-  const { act, night, count, ticket, hideTicket } = encore
+export function Ticket({ act, boxOffice, layout }: TicketProps) {
+  const { night, count, ticket, hideTicket } = boxOffice
   const pull = usePull({ enabled: ticket, reach: 220, onClose: hideTicket })
   const rest = useMemo(
     () => ({ x: layout.width / 2, y: layout.button.page.y + BUTTON / 2, scale: 0.16, rotate: 0 }),

@@ -1,62 +1,49 @@
-import { Stack, useWindowSize } from 'one'
-import { useMemo } from 'react'
-import { BackButton, below, Screen, useSnapPan } from '#core'
+import { Stack } from 'one'
+import { BackButton, below, Screen } from '#core'
 import { ActCard } from './components/ActCard'
 import { ActPage } from './components/ActPage'
 import { Backdrop } from './components/Backdrop'
 import { Ticket } from './components/Ticket'
 import { TourTitle } from './components/TourTitle'
-import { acts } from './data'
-import { useEncore } from './hooks/useEncore'
-import { encoreLayout } from './lib/layout'
 import { colors } from './theme'
+import { useEncoreScreen } from './useEncoreScreen'
 
 const fill = { position: 'absolute', inset: 0 } satisfies One.CSSProperties
 const GLASS = 'rgba(8, 8, 10, 0.5)'
 
 export function EncoreScreen() {
-  const { width, height } = useWindowSize()
-  const layout = useMemo(() => encoreLayout({ width, height }), [height, width])
-  const encore = useEncore()
-  const { reel, page, index, act, open, count, bought } = encore
-  const swipe = useSnapPan(reel, { step: layout.step, enabled: !open })
-  const price = open && !bought ? act.price * count : null
-  const label = !open ? 'Get tickets' : bought ? 'See you there' : `Buy for $${price}`
+  const encore = useEncoreScreen()
+  const { layout, act, open, boxOffice, position, progress } = encore
 
   return (
     <Screen hero={layout.arrival} background={colors.page}>
       {/* The page is pulled down to its card, so that must not dismiss the screen. */}
       <Stack.Screen options={{ gestureEnabled: false }} />
-      <div ref={page.drag} style={fill}>
-        <div ref={swipe} style={{ ...fill, touchAction: 'none' }}>
-          <Backdrop position={reel.position} layout={layout} />
-          <TourTitle position={reel.position} page={page.progress} />
+      <div ref={encore.drag} style={fill}>
+        <div ref={encore.swipe} style={{ ...fill, touchAction: 'none' }}>
+          <Backdrop position={position} layout={layout} />
+          <TourTitle position={position} page={progress} />
           {/* All of them, from the start: mounting a card after a flick costs a frame in mid-air. */}
-          {acts.map((item, at) => (
+          {encore.cards.map((card) => (
             <ActCard
-              key={item.id}
-              act={item}
-              index={at}
-              position={reel.position}
-              page={page.progress}
+              key={card.act.id}
+              {...card}
+              position={position}
+              page={progress}
               layout={layout}
-              active={at === index}
               open={open}
-              label={at === index ? label : 'Get tickets'}
-              price={at === index ? price : null}
               buying={encore.buying}
-              bought={bought}
-              stars={encore.rated[item.id] ?? item.stars}
+              bought={encore.bought}
               onRate={encore.rate}
               onPress={encore.press}
             />
           ))}
           <div style={{ ...fill, zIndex: 3, pointerEvents: 'none' }}>
-            <ActPage encore={encore} layout={layout} />
+            <ActPage act={act} boxOffice={boxOffice} open={open} page={progress} layout={layout} />
           </div>
         </div>
       </div>
-      <Ticket encore={encore} layout={layout} />
+      <Ticket act={act} boxOffice={boxOffice} layout={layout} />
       <div style={{ position: 'absolute', left: 16, top: below('top', 4), zIndex: 4 }}>
         <BackButton
           icon="grid"

@@ -1,9 +1,8 @@
 import { useInterpolate, type Value, Values } from 'one/values'
 import { useMemo } from 'react'
-import { Icon, Pressable, RollingNumber, type, useToggleValue } from '#core'
+import { CLAMP, Icon, Pressable, RollingNumber, Spinner, type, useToggleValue } from '#core'
 import { BUTTON, type EncoreLayout } from '../lib/layout'
 import { colors } from '../theme'
-import { Ring } from './Ring'
 
 type PillButtonProps = {
   own: Value<number>
@@ -17,7 +16,6 @@ type PillButtonProps = {
   onPress: () => void
 }
 
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 const CAP = BUTTON / 2
 
 /**
@@ -107,7 +105,7 @@ export function PillButton(props: PillButtonProps) {
             justifyContent: 'center',
           }}
         >
-          <Ring on={busy} />
+          <Spinner size={24} color={colors.paper} on={busy} />
         </span>
       </Pressable>
     </div>

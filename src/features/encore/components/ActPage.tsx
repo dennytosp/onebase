@@ -1,24 +1,32 @@
 import type { Value } from 'one/values'
 import type { ReactNode } from 'react'
 import { Icon, type IconName, Pressable, RollingNumber, type, useStagger } from '#core'
-import { nights } from '../data'
-import type { Encore } from '../hooks/useEncore'
-import { type EncoreLayout, SIDE } from '../lib/layout'
+import { type Act, nights } from '../data'
+import type { BoxOffice } from '../hooks/useBoxOffice'
+import type { EncoreLayout } from '../lib/layout'
 import { colors } from '../theme'
+
+type ActPageProps = {
+  act: Act
+  boxOffice: BoxOffice
+  open: boolean
+  page: Value<number>
+  layout: EncoreLayout
+}
 
 /**
  * What only the page has: the story, the night and how many of you there are. It waits until
  * the name and the stars have passed, which cross the same space on their way up.
  */
-export function ActPage({ encore, layout }: { encore: Encore; layout: EncoreLayout }) {
-  const { act, open, night, count, bought, buying, nudge, page, pickNight, changeCount } = encore
+export function ActPage({ act, boxOffice, open, page, layout }: ActPageProps) {
+  const { night, count, bought, buying, nudge, pickNight, changeCount } = boxOffice
   return (
     <div
       aria-hidden={!open}
       style={{
         position: 'absolute',
-        left: SIDE,
-        right: SIDE,
+        left: layout.story.side,
+        right: layout.story.side,
         top: layout.story.top,
         display: 'flex',
         flexDirection: 'column',
@@ -27,10 +35,10 @@ export function ActPage({ encore, layout }: { encore: Encore; layout: EncoreLayo
         pointerEvents: open && !bought && !buying ? 'auto' : 'none',
       }}
     >
-      <Line page={page.progress} order={4}>
+      <Line page={page} order={4}>
         <p style={{ ...type.body, textAlign: 'center', color: colors.soft }}>{act.about}</p>
       </Line>
-      <Line page={page.progress} order={5}>
+      <Line page={page} order={5}>
         <div style={{ display: 'flex', gap: 10 }}>
           {nights.map((item) => (
             <Night
@@ -42,7 +50,7 @@ export function ActPage({ encore, layout }: { encore: Encore; layout: EncoreLayo
           ))}
         </div>
       </Line>
-      <Line page={page.progress} order={6}>
+      <Line page={page} order={6}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={type.heading}>Tickets</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
