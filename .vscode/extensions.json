@@ -1,0 +1,12 @@
+{
+  "recommendations": ["TypeScriptTeam.native-preview", "biomejs.biome"],
+  // TypeScript suggests imports itself; these read every file of the folder for it, at once.
+  // The others bring a second language server, or an older TypeScript.
+  "unwantedRecommendations": [
+    "nucllear.vscode-extension-auto-import",
+    "steoates.autoimport",
+    "pmneo.tsimporter",
+    "denoland.vscode-deno",
+    "ms-vscode.vscode-typescript-next"
+  ]
+}

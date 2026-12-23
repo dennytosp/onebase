@@ -1,0 +1,2 @@
+// Apart from the scripts: these load the app, and with it the types of One.
+{ "extends": "../../scripts/tsconfig.json", "include": ["./**/*.ts"] }

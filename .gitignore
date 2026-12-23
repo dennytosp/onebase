@@ -6,3 +6,4 @@ node_modules/
 *.log
 /captures/
 routes/routes.d.ts
+/.claude/worktrees/

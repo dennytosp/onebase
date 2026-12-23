@@ -17,7 +17,7 @@
     "dev": "one dev",
     "ios": "bun scripts/ios.ts dev",
     "ios:release": "bun scripts/ios.ts release",
-    "check": "one check --target ios && tsc -p scripts",
+    "check": "one check --target ios && tsc -p scripts && tsc -p tests/unit",
     "lint": "biome check .",
     "format": "biome check --write .",
     "guard": "bun scripts/guard.ts",

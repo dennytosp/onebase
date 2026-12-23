@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "types": ["bun"]
   },
-  "include": ["./**/*.ts", "../tests/unit/**/*.ts"]
+  "include": ["./**/*.ts"]
 }

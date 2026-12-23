@@ -1,0 +1,28 @@
+{
+  // The TypeScript of this repo (7) instead of the one inside VS Code (6). It needs the extension from
+  // extensions.json; without it VS Code goes on with its own.
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "./node_modules/typescript",
+
+  // For its suggestions of imports, TypeScript 6 loads everything `one` can export, the SDKs of Apple,
+  // Linux and Android included, once more for every project, until it is over its 3 GB: it dies, starts
+  // over and dies again. Off, it suggests what a project already imports somewhere.
+  "js/ts.preferences.includePackageJsonAutoImports": "off",
+  // The same names, 100,000 of them, would be in every list of suggestions of TypeScript 7.
+  "js/ts.preferences.autoImportFileExcludePatterns": ["**/one/native/**", "**/dist/**"],
+
+  // Whole checkouts of this repo, and what builds write. Nobody edits them here, and an extension that
+  // reads every file of the folder leaves out only what is hidden.
+  "files.exclude": {
+    "**/.claude/worktrees": true,
+    "**/.one/native": true
+  },
+  "files.watcherExclude": {
+    "**/.claude/worktrees/**": true,
+    "**/.one/native/**": true,
+    "**/dist/**": true
+  },
+  // For extensions that look for imports themselves: only what people write.
+  "autoimport.filesToScan": "{src,routes,scripts,tests}/**/*.{ts,tsx}",
+  "tsimporter.filesToScan": ["{src,routes,scripts,tests}/**/*.{ts,tsx}"]
+}

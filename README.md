@@ -13,12 +13,16 @@ You need an Apple Silicon Mac, Xcode, [Bun](https://bun.sh) and the One CLI 3.14
 ```sh
 curl -fsSL https://onestack.dev/install.sh | ONE_VERSION=3.14.0 sh
 bun install
+bun run check          # once: it also writes the types of One, without which an editor shows errors
 bun run ios            # hot reload
 bun run ios:release    # compiled build, the one to judge smoothness on
 bun run verify         # lint, guard, types and tests
 ```
 
 Set `ONEBASE_SIM` to a simulator UDID to choose the device.
+
+VS Code recommends the extension _TypeScript 7_ for this repo. With it the editor uses the same TypeScript as
+`bun run check`, which is several times faster here than the one built into VS Code. It also works without.
 
 ## What is inside
 
