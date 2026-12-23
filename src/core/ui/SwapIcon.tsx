@@ -1,13 +1,11 @@
 import { useInterpolate, useValue } from 'one/values'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { deg } from '../motion/physics'
+import { CLAMP, deg } from '../motion/physics'
 import { springTo } from '../motion/springs'
 import { Icon } from './Icon'
 import type { IconName } from './icons'
 
 type SwapIconProps = { name: IconName; size: number; color?: string; solid?: boolean }
-
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 
 /** Turns from one icon into the next when its name changes. */
 export function SwapIcon({ name, size, color, solid }: SwapIconProps) {

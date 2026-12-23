@@ -1,6 +1,6 @@
 import { Gestures, useGesture } from 'one/gestures'
 import { useRef } from 'react'
-import { tick } from '../lib/haptics'
+import { tick } from '../platform/haptics'
 import { bounded, snapIndex } from './physics'
 import type { Snap } from './useSnap'
 

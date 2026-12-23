@@ -1,7 +1,7 @@
 import { useRouter } from 'one'
 import { useCallback, useRef } from 'react'
-import { thud } from '../lib/haptics'
 import { springTo } from '../motion/springs'
+import { thud } from '../platform/haptics'
 import { arrival, departed, land } from './departure'
 
 /** Leaves a feature the way it came: back onto its card. */

@@ -1,5 +1,6 @@
 import { useInterpolate, type Value, Values } from 'one/values'
 import { useMemo } from 'react'
+import { CLAMP } from './physics'
 
 type Cut = { axis: 'x' | 'y'; squeeze: number }
 
@@ -9,7 +10,7 @@ type Cut = { axis: 'x' | 'y'; squeeze: number }
  * Returns one scale per axis: `scaleX` next to `scale` would replace it, not add to it.
  */
 export function useUncrop(scale: Value<number>, open: Value<number>, { axis, squeeze }: Cut) {
-  const cut = useInterpolate(open, [0, 1], [squeeze, 1], { left: 'clamp', right: 'clamp' })
+  const cut = useInterpolate(open, [0, 1], [squeeze, 1], CLAMP)
   return useMemo(() => {
     const short = Values.multiply(scale, cut)
     const back = Values.divide(1, cut)

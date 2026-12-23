@@ -2,14 +2,13 @@ import { useSafeAreaInsets, useWindowSize } from 'one'
 import * as UI from 'one/ui'
 import { useInterpolate, type Value } from 'one/values'
 import { useMemo, useRef } from 'react'
-import { lazy, palette, Sketch } from '#core'
+import { CLAMP, lazy, palette, Sketch } from '#core'
 import { MARK_SIZE, markPaint, markPath } from '../lib/markShapes'
 import { splashAt } from '../lib/splash'
 
 const { Drawing } = UI
 const HALF = MARK_SIZE / 2
 const ECHOES = [0.16, 0.32] as const
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 const STILL = 96
 
 const ground = lazy(() => {

@@ -1,13 +1,15 @@
-import { useInterpolate, useValue, Values } from 'one/values'
+import { useInterpolate, Values } from 'one/values'
 import { useEffect, useRef, useState } from 'react'
 import { Confetti } from '../canvas/Confetti'
-import { celebrate } from '../lib/haptics'
+import { CLAMP } from '../motion/physics'
 import { useToggleValue } from '../motion/useToggleValue'
+import { celebrate } from '../platform/haptics'
 import { palette } from '../theme/tokens'
 import { type } from '../theme/type'
 import { Icon } from './Icon'
 import type { IconName } from './icons'
 import { Pressable } from './Pressable'
+import { Spinner } from './Spinner'
 
 export type ActionState = 'idle' | 'busy' | 'done'
 
@@ -27,8 +29,6 @@ type ActionButtonProps = {
   /** Throws paper when the work is done. */
   party?: boolean
 }
-
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 
 /**
  * A button that shows what came of the tap: it draws together into a circle while it works,
@@ -107,37 +107,6 @@ export function ActionButton(props: ActionButtonProps) {
         </span>
       </Pressable>
     </div>
-  )
-}
-
-/** Three quarters of a ring. It turns only while something is being waited for. */
-function Spinner({ size, color, on }: { size: number; color: string; on: boolean }) {
-  const turn = useValue(0)
-  useEffect(() => {
-    if (!on) return
-    turn.setSource(
-      Values.timeline(
-        [
-          { at: 0, value: 0 },
-          { at: 900, value: Math.PI * 2 },
-        ],
-        { iterations: Number.POSITIVE_INFINITY },
-      ),
-    )
-    return () => turn.stopAnimation()
-  }, [on, turn])
-  return (
-    <span motion={{ rotate: turn }} style={{ display: 'block', width: size, height: size }}>
-      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M12 2.5a9.5 9.5 0 1 1-9.5 9.5"
-          fill="none"
-          stroke={color}
-          strokeWidth={2.6}
-          strokeLinecap="round"
-        />
-      </svg>
-    </span>
   )
 }
 

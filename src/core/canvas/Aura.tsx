@@ -2,7 +2,7 @@ import * as UI from 'one/ui'
 import { useValue } from 'one/values'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { easeBetween } from '../motion/springs'
-import { canDraw } from './Sketch'
+import { canDraw } from '../platform/canDraw'
 
 /** Four colors as `#rrggbb`: they sit top left, top right, bottom left and bottom right. */
 export type Palette = readonly [string, string, string, string]

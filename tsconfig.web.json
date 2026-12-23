@@ -1,0 +1,5 @@
+// What only a browser runs. It is checked with the types of a browser, apart from the shared code.
+{
+  "extends": "./.one/types/tsconfig/web.json",
+  "include": ["web.d.ts", "routes/**/*.web.tsx", "src/**/*.web.ts", "src/**/*.web.tsx"]
+}

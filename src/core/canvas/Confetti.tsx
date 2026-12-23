@@ -3,7 +3,8 @@ import { useValue } from 'one/values'
 import { useEffect, useMemo, useRef } from 'react'
 import { burst } from '../lib/burst'
 import { easeTo } from '../motion/springs'
-import { canDraw, Sketch } from './Sketch'
+import { canDraw } from '../platform/canDraw'
+import { Sketch } from './Sketch'
 
 const { Drawing } = UI
 
