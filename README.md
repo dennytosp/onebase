@@ -58,5 +58,6 @@ VS Code recommends the extension _TypeScript 7_ for this repo. With it the edito
 | [Performance](docs/performance.md)           | The frame budget and how to measure it              |
 | [Adding a feature](docs/adding-a-feature.md) | From an idea to a merged pull request               |
 
-Photographs are credited in [CREDITS.md](CREDITS.md). Working with a coding agent? Start it at
+The code is under the [MIT License](LICENSE). The photographs are not: they are used under the Unsplash
+License and credited in [CREDITS.md](CREDITS.md). Working with a coding agent? Start it at
 [AGENTS.md](AGENTS.md).
