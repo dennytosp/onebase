@@ -1,4 +1,5 @@
 import { useInterpolate, type Value } from 'one/values'
+import { CLAMP } from './physics'
 
 type StaggerOptions = {
   /** Where on the driver this group is fully in. */
@@ -10,7 +11,6 @@ type StaggerOptions = {
   until?: number
 }
 
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 const LEAD = 0.55
 const GAP = 0.07
 

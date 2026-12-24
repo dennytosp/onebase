@@ -1,10 +1,8 @@
 import { useInterpolate, type Value } from 'one/values'
-import { below, useOffset } from '#core'
+import { below, CLAMP, useOffset } from '#core'
 import { type Act, acts } from '../data'
 
 type TourTitleProps = { position: Value<number>; page: Value<number> }
-
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 
 /** The name of the tour in its own letters. The lines leave at different speeds. */
 export function TourTitle({ position, page }: TourTitleProps) {

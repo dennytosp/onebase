@@ -1,5 +1,6 @@
 import * as UI from 'one/ui'
 import type { Value } from 'one/values'
+import { canDraw } from '../platform/canDraw'
 
 type Draw = Parameters<typeof UI.Canvas>[0]['draw']
 
@@ -9,20 +10,6 @@ type SketchProps = {
   draw: Draw
   signals?: readonly Value<number>[]
   style?: One.CSSProperties
-}
-
-let supported: boolean | undefined
-
-/** `one test` runs a headless host with no Skia, where the first Drawing call throws. */
-export function canDraw() {
-  if (supported !== undefined) return supported
-  try {
-    UI.Drawing.Paint().dispose()
-    supported = true
-  } catch {
-    supported = false
-  }
-  return supported
 }
 
 /**

@@ -1,6 +1,6 @@
 # onebase
 
-A base for smooth, morphing iOS apps built with [One](https://onestack.dev).
+A base for smooth, morphing apps built with [One](https://onestack.dev): one code for iOS, the web and macOS.
 
 It holds what every new app needs before its first screen: named springs, gestures that snap, cards that grow
 into pages, canvas and shader helpers, a theme, and the rules and tests that keep all of it at full speed. It
@@ -14,9 +14,10 @@ You need an Apple Silicon Mac, Xcode, [Bun](https://bun.sh) and the One CLI 3.14
 curl -fsSL https://onestack.dev/install.sh | ONE_VERSION=3.14.0 sh
 bun install
 bun run check          # once: it also writes the types of One, without which an editor shows errors
-bun run ios            # hot reload
-bun run ios:release    # compiled build, the one to judge smoothness on
+bun run ios            # hot reload; also: bun run web, bun run macos
+bun run ios:release    # compiled build, the one to judge smoothness on; also for web and macos
 bun run verify         # lint, guard, types and tests
+bun run test:web       # the screen tests in Chromium
 ```
 
 Set `ONEBASE_SIM` to a simulator UDID to choose the device.
@@ -26,21 +27,23 @@ VS Code recommends the extension _TypeScript 7_ for this repo. With it the edito
 
 ## What is inside
 
-| Path                  | What it is                                                          |
-| --------------------- | ------------------------------------------------------------------- |
-| `src/core`            | Motion, canvas, UI parts and theme                                  |
-| `src/home`            | The home screen and the animated launch                             |
-| `src/features/encore` | One sample feature that uses most of the motion hooks               |
-| `scripts`             | Run on a simulator, guard the rules, prepare artwork, write credits |
-| `tests`               | Screens opened and walked through, and the pure math                |
+| Path                  | What it is                                                         |
+| --------------------- | ------------------------------------------------------------------ |
+| `src/brand.ts`        | Name, ids and colors of the app                                    |
+| `src/core`            | Motion, canvas, UI parts, theme, and what differs per platform     |
+| `src/home`            | The home screen and the animated launch                            |
+| `src/features/encore` | One sample feature that uses most of the motion hooks              |
+| `scripts`             | Run on a platform, guard the rules, prepare artwork, write credits |
+| `tests`               | Screens opened and walked through, and the pure math               |
 
 ## Start an app from it
 
 1. Copy the folder without `.git`, `.one` and `node_modules`.
-2. Change the name in `package.json`, `one.config.ts`, `scripts/ios.ts`, `src/home/components/HomeHeader.tsx`,
-   `tests/home.one.test.ts` and the titles in `assets/*.svg`. The bundle id is in `one.config.ts` and `scripts/ios.ts`.
-3. Draw your own mark: `src/home/lib/markShapes.ts`, `assets/` and `public/art/mark.webp`.
-4. [Add your first feature](docs/adding-a-feature.md), then remove the sample.
+2. Change `src/brand.ts`: name, link scheme, bundle id, ground and the colors of the mark. The home screen, the native
+   projects, the windows and the scripts follow. The name in `package.json` and the titles in `assets/*.svg` are yours too.
+3. Set the look and the tempo: `src/core/theme/tokens.ts`, `src/core/theme/type.ts` and `src/core/motion/springs.ts`.
+4. Draw your own mark: `src/home/lib/markShapes.ts`, `assets/` and `public/art/mark.webp`.
+5. [Add your first feature](docs/adding-a-feature.md), then remove the sample.
 
 ## Documents
 
@@ -48,6 +51,7 @@ VS Code recommends the extension _TypeScript 7_ for this repo. With it the edito
 | -------------------------------------------- | --------------------------------------------------- |
 | [Design](docs/design.md)                     | The taste behind it: what is wanted and what is not |
 | [Architecture](docs/architecture.md)         | Layers, folders and who may import whom             |
+| [Platforms](docs/platforms.md)               | One code everywhere, and where a difference goes    |
 | [Motion](docs/motion.md)                     | Which driver to pick, named springs, gesture rules  |
 | [Performance](docs/performance.md)           | The frame budget and how to measure it              |
 | [Adding a feature](docs/adding-a-feature.md) | From an idea to a merged pull request               |

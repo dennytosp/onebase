@@ -1,7 +1,7 @@
 import { Gestures, useGesture } from 'one/gestures'
 import { useValue } from 'one/values'
 import { useCallback, useEffect, useRef } from 'react'
-import { thud } from '../lib/haptics'
+import { thud } from '../platform/haptics'
 import { bounded, projectMomentum } from './physics'
 import { type SpringName, springTo } from './springs'
 

@@ -1,12 +1,10 @@
 import { useInterpolate, type Value } from 'one/values'
-import { Photo, useOffset } from '#core'
+import { CLAMP, Photo, useOffset } from '#core'
 import { type Act, acts, photo } from '../data'
 import { type EncoreLayout, parallax } from '../lib/layout'
 import { colors } from '../theme'
 
 type BackdropProps = { position: Value<number>; layout: EncoreLayout }
-
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 
 /** One window per act. The windows slide, the photographs behind them lag, so they wipe. */
 export function Backdrop({ position, layout }: BackdropProps) {

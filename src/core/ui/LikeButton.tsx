@@ -1,4 +1,5 @@
 import { useInterpolate } from 'one/values'
+import { CLAMP } from '../motion/physics'
 import { useToggleValue } from '../motion/useToggleValue'
 import { Icon } from './Icon'
 import { Pressable } from './Pressable'
@@ -26,7 +27,7 @@ export function LikeButton({
 }: LikeButtonProps) {
   const on = useToggleValue(liked, 'pop')
   const scale = useInterpolate(on, [0, 1], [0.2, 1])
-  const opacity = useInterpolate(on, [0, 0.3], [0, 1], { left: 'clamp', right: 'clamp' })
+  const opacity = useInterpolate(on, [0, 0.3], [0, 1], CLAMP)
 
   return (
     <Pressable

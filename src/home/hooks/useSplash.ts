@@ -1,8 +1,7 @@
 import { useReducedMotion } from 'one'
 import { useValue, Values } from 'one/values'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { canDraw, easeTo } from '#core'
-import { releaseLaunch } from '../launch'
+import { canDraw, easeTo, releaseLaunch } from '#core'
 import { SPLASH_MS } from '../lib/splash'
 
 const loaded = Date.now()

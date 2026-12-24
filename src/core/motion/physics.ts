@@ -1,5 +1,8 @@
 /** Pure math behind the gestures. No One imports, so it is trivial to test. */
 
+/** For `useInterpolate`: hold the first and the last value instead of running on past them. */
+export const CLAMP = { left: 'clamp', right: 'clamp' } as const
+
 export function clamp(value: number, lower: number, upper: number) {
   return Math.min(upper, Math.max(lower, value))
 }

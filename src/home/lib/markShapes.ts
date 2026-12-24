@@ -1,4 +1,5 @@
 import * as UI from 'one/ui'
+import { brand } from '#brand'
 import { lazy } from '#core'
 
 const { Drawing } = UI
@@ -52,7 +53,7 @@ export const markPaint = lazy(() => {
     Drawing.Shader.MakeLinearGradient(
       { x: 0, y: 0 },
       { x: MARK_SIZE, y: MARK_SIZE },
-      [Drawing.Color('#ffd166'), Drawing.Color('#ff5d8f'), Drawing.Color('#7b61ff')],
+      brand.mark.map((color) => Drawing.Color(color)),
       null,
       Drawing.TileMode.Clamp,
     ),

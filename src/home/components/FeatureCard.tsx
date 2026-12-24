@@ -1,28 +1,26 @@
 import { useRouter } from 'one'
 import { useInterpolate, useValue, type Value } from 'one/values'
 import { memo, useRef } from 'react'
-import { coverBox, depart, Pressable, palette, radius } from '#core'
+import { CLAMP, coverBox, depart, Pressable, palette, radius } from '#core'
 import type { Feature } from '#features'
-import { CARD_GAP, CARD_HEIGHT, PARALLAX } from '../lib/card'
+import { CARD_HEIGHT, PARALLAX } from '../lib/card'
 import { CardPhoto, CardWords } from './CardFace'
 
 type FeatureCardProps = {
   feature: Feature
   index: number
+  /** Where it begins in the list, for the drift of its picture. */
+  top: number
   scrollY: Value<number>
 }
 
 export const FeatureCard = memo(function FeatureCard(props: FeatureCardProps) {
-  const { feature, index, scrollY } = props
+  const { feature, index, top, scrollY } = props
   const { slug, title, ratio } = feature
   const router = useRouter()
   const frame = useRef<HTMLDivElement>(null)
   const shown = useValue(1)
-  const top = index * (CARD_HEIGHT + CARD_GAP)
-  const drift = useInterpolate(scrollY, [top - 700, top + 500], [-PARALLAX, PARALLAX], {
-    left: 'clamp',
-    right: 'clamp',
-  })
+  const drift = useInterpolate(scrollY, [top - 700, top + 500], [-PARALLAX, PARALLAX], CLAMP)
 
   const open = () => {
     const box = frame.current?.getBoundingClientRect()

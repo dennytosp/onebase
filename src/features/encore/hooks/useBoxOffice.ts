@@ -1,51 +1,27 @@
 import { useValue, Values } from 'one/values'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { celebrate, thud, tick, useSheet, useSnap } from '#core'
-import { acts, MAX_TICKETS, nights } from '../data'
+import { celebrate, thud, tick } from '#core'
+import { type Act, MAX_TICKETS, nights } from '../data'
 import { step } from '../lib/layout'
 
 /** How long the box office takes. */
 const SALE_MS = 760
 
-export function useEncore() {
-  const [index, setIndex] = useState(0)
-  const [open, setOpen] = useState(false)
+/** Choosing a night and a number, buying, and the ticket that comes out. */
+export function useBoxOffice(act: Act) {
   const [night, setNight] = useState<string>(nights[1].id)
   const [count, setCount] = useState(2)
   const [held, setHeld] = useState<ReadonlySet<string>>(() => new Set<string>())
   const [buying, setBuying] = useState(false)
   const [ticket, setTicket] = useState(false)
-  const [rated, setRated] = useState<Readonly<Record<string, number>>>({})
   /** Shakes the number when there is no ticket more, or none less. */
   const nudge = useValue(0)
   const sale = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const reel = useSnap({ count: acts.length, onIndexChange: setIndex })
-  const changeOpen = useCallback((next: boolean) => {
-    setOpen(next)
-    if (next) return
-    // Nobody waits at a box office they have left.
-    clearTimeout(sale.current)
-    setBuying(false)
-    setTicket(false)
-  }, [])
-  /** 0 is the card, 1 the page. Dragging up or down walks between them. */
-  const page = useSheet({
-    open,
-    onOpenChange: changeOpen,
-    travel: 380,
-    spring: 'heavy',
-    enabled: !ticket,
-  })
-  const act = acts[index] ?? (acts[0] as (typeof acts)[number])
   const bought = held.has(act.id)
 
   useEffect(() => () => clearTimeout(sale.current), [])
 
-  const press = useCallback(() => {
-    if (!open) {
-      page.settle(true)
-      return
-    }
+  const buy = useCallback(() => {
     if (buying) return
     thud('light')
     if (bought) {
@@ -59,7 +35,24 @@ export function useEncore() {
       setHeld((was) => new Set(was).add(act.id))
       setTicket(true)
     }, SALE_MS)
-  }, [act.id, bought, buying, open, page.settle])
+  }, [act.id, bought, buying])
+
+  /** Nobody waits at a box office they have left. */
+  const leave = useCallback(() => {
+    clearTimeout(sale.current)
+    setBuying(false)
+    setTicket(false)
+  }, [])
+
+  const hideTicket = useCallback(() => {
+    thud('soft')
+    setTicket(false)
+  }, [])
+
+  const pickNight = useCallback((id: string) => {
+    tick()
+    setNight(id)
+  }, [])
 
   const changeCount = useCallback(
     (by: number) => {
@@ -83,42 +76,19 @@ export function useEncore() {
     [count, nudge],
   )
 
-  const stars = rated[act.id] ?? act.stars
-  const rate = useCallback(
-    (next: number) => {
-      if (next === stars) return
-      tick()
-      setRated((was) => ({ ...was, [act.id]: next }))
-    },
-    [act.id, stars],
-  )
-
   return {
-    index,
-    act,
-    open,
     night,
     count,
     nudge,
     bought,
     buying,
     ticket,
-    hideTicket: useCallback(() => {
-      thud('soft')
-      setTicket(false)
-    }, []),
-    rated,
-    rate,
-    reel,
-    page,
-    press,
-    pickNight: (id: string) => {
-      tick()
-      setNight(id)
-    },
+    buy,
+    leave,
+    hideTicket,
+    pickNight,
     changeCount,
-    close: () => page.settle(false),
   }
 }
 
-export type Encore = ReturnType<typeof useEncore>
+export type BoxOffice = ReturnType<typeof useBoxOffice>

@@ -1,6 +1,6 @@
 import { useInterpolate, type Value, Values } from 'one/values'
 import { useMemo } from 'react'
-import { coverFit, Photo, Pressable, useOffset, useUncrop } from '#core'
+import { CLAMP, coverFit, Photo, Pressable, useOffset, useUncrop } from '#core'
 import { type Act, photo } from '../data'
 import type { EncoreLayout } from '../lib/layout'
 import { colors } from '../theme'
@@ -23,8 +23,6 @@ type ActCardProps = {
   onRate: (stars: number) => void
   onPress: () => void
 }
-
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 
 /** A white card. The one in the middle can be dragged up until it is the whole page. */
 export function ActCard(props: ActCardProps) {
@@ -90,10 +88,10 @@ export function ActCard(props: ActCardProps) {
 
 type PartProps = { own: Value<number>; layout: EncoreLayout }
 
-/** The paper. It is as large as the screen and only looks like a card while it is small. */
+/** The paper. It is as large as the page and only looks like a card while it is small. */
 function Sheet({ own, layout }: PartProps) {
-  const { width, height, card, top } = layout
-  const scaleX = useInterpolate(own, [0, 1], [card.width / width, 1])
+  const { height, card, sheet, top } = layout
+  const scaleX = useInterpolate(own, [0, 1], [card.width / sheet.width, 1])
   const scaleY = useInterpolate(own, [0, 1], [card.height / height, 1])
   const translateY = useInterpolate(own, [0, 1], [top + card.height / 2 - height / 2, 0])
   const borderRadius = useInterpolate(own, [0, 0.9, 1], [60, 48, 40], CLAMP)
@@ -102,9 +100,9 @@ function Sheet({ own, layout }: PartProps) {
       motion={{ translateY, scaleX, scaleY, borderRadius }}
       style={{
         position: 'absolute',
-        left: 0,
+        left: sheet.left,
         top: 0,
-        width,
+        width: sheet.width,
         height,
         backgroundColor: colors.paper,
       }}

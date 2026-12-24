@@ -4,13 +4,13 @@ export { useLeave } from './arrival/useLeave'
 export { Aura, type Palette } from './canvas/Aura'
 export { Confetti } from './canvas/Confetti'
 export { Figures, figuresWidth } from './canvas/Figures'
-export { canDraw, lazy, Sketch } from './canvas/Sketch'
+export { lazy, Sketch } from './canvas/Sketch'
 export { useInStep } from './canvas/useInStep'
-export { celebrate, thud, tick } from './lib/haptics'
 export {
   bandAt,
   bounded,
   boxAt,
+  CLAMP,
   clamp,
   coverFit,
   deg,
@@ -28,6 +28,10 @@ export { useSnapPan } from './motion/useSnapPan'
 export { useStagger } from './motion/useStagger'
 export { useToggleValue } from './motion/useToggleValue'
 export { useUncrop } from './motion/useUncrop'
+export { canDraw } from './platform/canDraw'
+export { celebrate, thud, tick } from './platform/haptics'
+export { holdLaunch, releaseLaunch } from './platform/launch'
+export { pageOver } from './platform/pageOver'
 export { below, palette, radius, safe, space } from './theme/tokens'
 export { type } from './theme/type'
 export { ActionButton, type ActionState } from './ui/ActionButton'
@@ -44,4 +48,5 @@ export { RoundButton } from './ui/RoundButton'
 export { Screen } from './ui/Screen'
 export { SlidingTabs } from './ui/SlidingTabs'
 export { SnapRow } from './ui/SnapRow'
+export { Spinner } from './ui/Spinner'
 export { SwapIcon } from './ui/SwapIcon'

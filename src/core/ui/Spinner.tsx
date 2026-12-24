@@ -1,12 +1,12 @@
 import { useValue, Values } from 'one/values'
 import { useEffect } from 'react'
-import { colors } from '../theme'
 
-const SIZE = 24
+type SpinnerProps = { size: number; color: string; on: boolean }
 
-/** Turns while the box office is asked. */
-export function Ring({ on }: { on: boolean }) {
+/** Three quarters of a ring. It turns only while something is being waited for. */
+export function Spinner({ size, color, on }: SpinnerProps) {
   const turn = useValue(0)
+
   useEffect(() => {
     if (!on) return
     const round = [
@@ -16,13 +16,14 @@ export function Ring({ on }: { on: boolean }) {
     turn.setSource(Values.timeline(round, { iterations: Number.POSITIVE_INFINITY }))
     return () => turn.stopAnimation()
   }, [on, turn])
+
   return (
-    <span motion={{ rotate: turn }} style={{ display: 'block', width: SIZE, height: SIZE }}>
-      <svg width={SIZE} height={SIZE} viewBox="0 0 24 24" aria-hidden="true">
+    <span motion={{ rotate: turn }} style={{ display: 'block', width: size, height: size }}>
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
         <path
           d="M12 2.5a9.5 9.5 0 1 1-9.5 9.5"
           fill="none"
-          stroke={colors.paper}
+          stroke={color}
           strokeWidth={2.6}
           strokeLinecap="round"
         />

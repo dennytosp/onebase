@@ -1,11 +1,10 @@
 import { useWindowSize } from 'one'
 import { useInterpolate } from 'one/values'
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { CLAMP } from '../motion/physics'
 import { springTo } from '../motion/springs'
 import { arrival, cover, type Departure, departed } from './departure'
 import { arrivalEnds, type Box, coverBox, type Placement } from './geometry'
-
-const CLAMP = { left: 'clamp', right: 'clamp' } as const
 
 type ArrivalProps = {
   children: ReactNode
