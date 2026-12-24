@@ -14,6 +14,8 @@ checks, so never judge smoothness there.
 5. Ship artwork near its display size. Guard rejects files above 400 KB.
 6. Long lists use `UI.VirtualList`. Carousels mount only the cards that can be seen.
 7. Clip with `overflow: hidden` and a radius on one wrapper, not on every child.
+8. Decoration on a screen that can be left open rests within a minute. While anything moves, every frame
+   draws the whole screen. `iterations: Infinity` is for a state still going on: loading, playing.
 
 ## Measure
 
