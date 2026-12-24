@@ -7,7 +7,7 @@
  * Set ONEBASE_SIM to a simulator UDID to choose the device.
  */
 import { $ } from 'bun'
-import { brand } from '../src/brand'
+import { brand } from '../src/app/brand'
 
 const [platform = '', mode = 'dev'] = process.argv.slice(2)
 const device = process.env.ONEBASE_SIM ?? 'booted'

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { bounded, projectMomentum, rubberBand, snapIndex } from '../../src/core/motion/physics'
+import { bounded, projectMomentum, rubberBand, snapIndex } from '../../src/shared/motion/physics'
 
 describe('snapIndex', () => {
   const rest = { velocity: 0, count: 5 }

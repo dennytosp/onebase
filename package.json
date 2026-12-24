@@ -2,17 +2,19 @@
   "name": "onebase",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "packageManager": "bun@1.4.2",
   "engines": {
     "bun": ">=1.4.2"
   },
   "imports": {
-    "#brand": "./src/brand.ts",
-    "#core": "./src/core/index.ts",
-    "#home": "./src/home/index.ts",
-    "#math": "./src/core/motion/physics.ts",
-    "#features": "./src/features/registry.ts"
+    "#brand": "./src/app/brand.ts",
+    "#catalog": "./src/app/catalog.ts",
+    "#home": "./src/features/home/index.ts",
+    "#shared": "./src/shared/index.ts",
+    "#services": "./src/services/index.ts",
+    "#math": "./src/shared/motion/physics.ts"
   },
   "scripts": {
     "dev": "one dev",

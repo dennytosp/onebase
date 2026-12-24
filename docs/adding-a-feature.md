@@ -11,7 +11,7 @@
    bun scripts/art.ts ~/raw/<slug> <slug>
    ```
 
-3. **Create the folder** `src/features/<slug>` with `<Name>Screen.tsx`, `use<Name>Screen.ts`, `data.ts`,
+3. **Create the folder** `src/features/<slug>` with `<name>-screen.tsx`, `use-<name>-screen.ts`, `data.ts`,
    `theme.ts` and `components/`. All logic starts in the hook; the screen calls it and draws.
 4. **Add the route** `routes/<slug>/index.tsx`:
 
@@ -19,7 +19,7 @@
    export { EncoreScreen as default } from '../../src/features/encore'
    ```
 
-5. **Register it**: describe it in its own `card.ts` and add that to `src/features/registry.ts`. The home
+5. **Register it**: describe it in its own `card.ts` and add that to `src/app/catalog.ts`. The home
    screen picks it up.
 6. **Let it grow out of its card.** `cover` in `card.ts` is a picture the page shows first. Pass the frame it
    has there to `Screen` as `hero`.
@@ -45,6 +45,6 @@ area of a drag easily lies over a button.
 
 ## Removing the sample
 
-Delete `src/features/encore`, `routes/encore`, `public/art/encore`, its line in `registry.ts` and its rows in
+Delete `src/features/encore`, `routes/encore`, `public/art/encore`, its line in `catalog.ts` and its rows in
 `CREDITS.md`. These tests walk through it and need another feature: `encore`, `arrival`, `snap`, `small-phone`,
 `wide-window`, `unit/encore` and `unit/sizes`.

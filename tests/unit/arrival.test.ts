@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { arrivalEnds, type Box, coverBox } from '../../src/core/arrival/geometry'
-import { mix } from '../../src/core/motion/physics'
+import { arrivalEnds, type Box, coverBox } from '../../src/shared/arrival/geometry'
+import { mix } from '../../src/shared/motion/physics'
 
 const screen = { width: 402, height: 874 }
 const card: Box = { x: 16, y: 400, width: 370, height: 236 }

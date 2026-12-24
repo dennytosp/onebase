@@ -16,19 +16,19 @@ One 3 is not One 2, React Native or Vite. Look an API up in `.one/docs/` (create
    `filter` or `box-shadow` in a list or a gesture.
 3. **No file is longer than 250 lines**, and past 200 it is time to split a component, a hook or a data
    file. `bun run guard` fails the build at 250.
-4. **Springs have names.** Use `springTo(to, 'snap')` from `#core`. Do not write stiffness numbers in
+4. **Springs have names.** Use `springTo(to, 'snap')` from `#shared`. Do not write stiffness numbers in
    a feature.
-5. **A feature is an island.** It imports from `#core`, `one/*` and its own folder. Two features
-   never import each other. When two need the same thing, move it to `src/core`.
+5. **A feature is an island.** It imports from `#shared`, `#services`, `one/*` and its own folder. Two
+   features never import each other. When two need the same thing, move it to `src/shared`.
 6. **Nothing here belongs to somebody else.** Invented names and copy, icons drawn for this repo, and
    real photographs under a free license with a line in [CREDITS.md](CREDITS.md). No generated
    pictures, no brands, no copied layouts.
-7. **`motion` rotations are radians.** Write `deg(45)` from `#core`. CSS `transform` strings still
+7. **`motion` rotations are radians.** Write `deg(45)` from `#shared`. CSS `transform` strings still
    take `deg`.
-8. **A screen has one hook.** `EncoreScreen.tsx` draws, `useEncoreScreen.ts` beside it holds all of its logic
+8. **A screen has one hook.** `encore-screen.tsx` draws, `use-encore-screen.ts` beside it holds all of its logic
    and calls the other hooks. The screen itself calls nothing else, not even `useState`.
 9. **One code for every platform.** Lay out by the size of the window, never by the platform. A service of the
-   device goes into `src/core/platform`, a part that must differ into `Bar.macos.tsx` beside `Bar.tsx`.
+   device goes into `src/services/platform`, a part that must differ into `bar.macos.tsx` beside `bar.tsx`.
 
 Details: [architecture](docs/architecture.md), [platforms](docs/platforms.md), [motion](docs/motion.md),
 [performance](docs/performance.md), [adding a feature](docs/adding-a-feature.md).
@@ -36,7 +36,8 @@ Details: [architecture](docs/architecture.md), [platforms](docs/platforms.md), [
 ## Code style
 
 - TypeScript strict, no `any`, no non-null `!`. Biome formats; do not argue with it.
-- One component per file, named like the file. Small private helpers may sit below it.
+- Files are kebab-case: `ActCard` lives in `act-card.tsx`, `useBoxOffice` in `use-box-office.ts`. One component
+  per file, named after it. Small private helpers may sit below it.
 - Components take data and callbacks. Gestures and timing go in a `use*.ts` hook beside them.
 - Geometry and easing math are pure functions in `lib/`, with a unit test in `tests/unit`.
 - Props are types, not interfaces. Exports are named; only routes export a default.
@@ -48,12 +49,13 @@ Details: [architecture](docs/architecture.md), [platforms](docs/platforms.md), [
 
 ```text
 routes/                 one line per route, re-exporting a screen
-src/brand.ts            name, ids and colors of the app; change it here only
-src/Navigator.tsx       the home screen with the features over it, for every platform
-src/core/               shared motion, canvas, ui and theme; knows no feature
-src/core/platform/      the only place that knows what it runs on
-src/home/               the home screen and the launch
-src/features/<slug>/    one folder per feature: <Name>Screen.tsx, use<Name>Screen.ts, parts
+src/app/                brand.ts, navigator.tsx, catalog.ts: what ties the features into one app
+src/app/brand.ts        name, ids and colors of the app; change it here only
+src/features/<slug>/    one folder per feature: <name>-screen.tsx, use-<name>-screen.ts, parts
+src/features/home/      the home screen and the launch; the one feature that reads the catalog
+src/shared/             components, motion, canvas and theme for every screen; knows no feature
+src/services/platform/  the only place that knows what it runs on
+src/services/api/       requests to a server, added with the first one
 public/art/<slug>/      its artwork, made with scripts/art.ts
 tests/                  *.one.test.ts opens screens, unit/ tests pure functions
 ```

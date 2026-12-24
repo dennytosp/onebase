@@ -1,5 +1,5 @@
 import { expect, open, test } from 'one/test'
-import { features } from '../src/features/registry'
+import { features } from '../src/app/catalog'
 
 /** A tap lands on whatever is on top, so this also finds an invisible layer over the button. */
 for (const { slug, title } of features) {

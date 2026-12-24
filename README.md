@@ -29,20 +29,22 @@ VS Code recommends the extension _TypeScript 7_ for this repo. With it the edito
 
 | Path                  | What it is                                                         |
 | --------------------- | ------------------------------------------------------------------ |
-| `src/brand.ts`        | Name, ids and colors of the app                                    |
-| `src/core`            | Motion, canvas, UI parts, theme, and what differs per platform     |
-| `src/home`            | The home screen and the animated launch                            |
+| `src/app`             | Name, ids and colors of the app, the navigator, the feature list   |
+| `src/features/home`   | The home screen and the animated launch, a feature like the others |
 | `src/features/encore` | One sample feature that uses most of the motion hooks              |
+| `src/shared`          | Components, motion, canvas and theme that every screen uses        |
+| `src/services`        | Services of the device and what differs per platform; later, APIs  |
 | `scripts`             | Run on a platform, guard the rules, prepare artwork, write credits |
 | `tests`               | Screens opened and walked through, and the pure math               |
 
 ## Start an app from it
 
 1. Copy the folder without `.git`, `.one` and `node_modules`.
-2. Change `src/brand.ts`: name, link scheme, bundle id, ground and the colors of the mark. The home screen, the native
+2. Change `src/app/brand.ts`: name, link scheme, bundle id, ground and the colors of the mark. The home screen, the native
    projects, the windows and the scripts follow. The name in `package.json` and the titles in `assets/*.svg` are yours too.
-3. Set the look and the tempo: `src/core/theme/tokens.ts`, `src/core/theme/type.ts` and `src/core/motion/springs.ts`.
-4. Draw your own mark: `src/home/lib/markShapes.ts`, `assets/` and `public/art/mark.webp`.
+3. Set the look and the tempo: `src/shared/theme/tokens.ts`, `src/shared/theme/type.ts` and
+   `src/shared/motion/springs.ts`.
+4. Draw your own mark: `src/features/home/mark.ts`, `assets/` and `public/art/mark.webp`.
 5. [Add your first feature](docs/adding-a-feature.md), then remove the sample.
 
 ## Documents
@@ -56,5 +58,6 @@ VS Code recommends the extension _TypeScript 7_ for this repo. With it the edito
 | [Performance](docs/performance.md)           | The frame budget and how to measure it              |
 | [Adding a feature](docs/adding-a-feature.md) | From an idea to a merged pull request               |
 
-Photographs are credited in [CREDITS.md](CREDITS.md). Working with a coding agent? Start it at
+The code is under the [MIT License](LICENSE). The photographs are not: they are used under the Unsplash
+License and credited in [CREDITS.md](CREDITS.md). Working with a coding agent? Start it at
 [AGENTS.md](AGENTS.md).

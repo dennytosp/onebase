@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
-import { coverFit } from '../../src/core/motion/physics'
 import { BUTTON, encoreLayout, parallax, step } from '../../src/features/encore/lib/layout'
 import { bars, halves, starAt, TICKET, tornLine } from '../../src/features/encore/lib/ticket'
+import { coverFit } from '../../src/shared/motion/physics'
 
 const layout = encoreLayout({ width: 402, height: 874 })
 

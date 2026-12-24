@@ -1,1 +1,1 @@
-export { EncoreScreen } from './EncoreScreen'
+export { EncoreScreen } from './encore-screen'

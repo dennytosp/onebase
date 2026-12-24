@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { BUTTON, encoreLayout } from '../../src/features/encore/lib/layout'
-import { homeGrid } from '../../src/home/lib/card'
+import { homeGrid } from '../../src/features/home/lib/card'
 
 /** The smallest phone this iOS runs on, the one the layouts are drawn for, and the largest. */
 const phones = [

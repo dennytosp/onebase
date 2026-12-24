@@ -1,1 +1,1 @@
-export { Navigator as default } from '../src/Navigator'
+export { Navigator as default } from '../src/app/navigator'

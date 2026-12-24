@@ -1,5 +1,5 @@
 import type { OneProjectOptions } from 'one'
-import { brand } from './src/brand'
+import { brand } from './src/app/brand'
 
 export default {
   app: {

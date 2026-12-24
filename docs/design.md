@@ -23,7 +23,7 @@ its place. Look at the small elements too, not only at the big picture.
   generated and are not used.
 - One mood per feature. The color of the screen follows the picture.
 - Gradients, meshes and shaders are welcome where they carry the idea, not as decoration. `Aura` is the mesh
-  in `#core`.
+  in `#shared`.
 
 ## Everything morphs
 
