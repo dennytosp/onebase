@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  ONE_VERSION: 3.14.0
+  ONE_VERSION: 3.22.0
 
 jobs:
   verify:
