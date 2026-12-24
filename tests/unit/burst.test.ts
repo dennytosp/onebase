@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { burst } from '../../src/core/lib/burst'
+import { burst } from '../../src/shared/lib/burst'
 
 describe('confetti', () => {
   test('there is nothing to draw before and after it flies', () => {

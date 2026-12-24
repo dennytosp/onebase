@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { markHome, splashAt } from '../../src/home/lib/splash'
+import { markHome, splashAt } from '../../src/features/home/lib/splash'
 
 const phones = [
   { width: 375, height: 667, inset: 20 },

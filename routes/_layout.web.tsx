@@ -1,5 +1,5 @@
 import { brand } from '#brand'
-import { Navigator } from '../src/Navigator'
+import { Navigator } from '../src/app/navigator'
 
 /** In a browser the app also brings its document. Every other platform has a window already. */
 export default function WebLayout() {
