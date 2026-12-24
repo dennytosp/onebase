@@ -17,10 +17,10 @@ Take the first that is enough.
 1. **Nowhere.** Most differences are the size of the window. A layout is a pure function of width and height,
    so it can answer for a phone and for a desktop: `homeGrid` puts more cards side by side, `encoreLayout` stops
    growing its page and centers it. Never ask for the platform when you mean the size.
-2. **`src/core/platform/`** for a service of the device or a fact about the host: haptics, the launch screen,
+2. **`src/services/platform/`** for a service of the device or a fact about the host: haptics, the launch screen,
    how a page lies over another. The rest of the app calls a function and does not know what is behind it.
-3. **A platform file** for a part that has to look or work differently. Put `Bar.macos.tsx` beside `Bar.tsx`, give
-   both the same props and import `./Bar`.
+3. **A platform file** for a part that has to look or work differently. Put `bar.macos.tsx` beside `bar.tsx`, give
+   both the same props and import `./bar`.
 
 One picks the most specific file: `.ios`, `.android`, `.macos`, `.linux`, `.windows`, then `.desktop` (the last three
 together), then `.native` (all but the web), then the one without a suffix. `.web` is for browsers.
