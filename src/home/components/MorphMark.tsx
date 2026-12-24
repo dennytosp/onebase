@@ -5,8 +5,10 @@ import { Sketch } from '#core'
 import { MARK_SIZE, markPaint, markPath } from '../lib/markShapes'
 
 const LOOP_MS = 9000
+/** Six times round, then it rests on the circle it began as: turning, it has every frame drawn. */
+const LOOPS = 6
 
-/** The logo: one outline that keeps turning into the next shape. */
+/** The logo: one outline that turns into the next shape for a while, then rests. */
 export function MorphMark({ waiting }: { waiting: boolean }) {
   const clock = useValue(0)
   const focused = useIsFocused()
@@ -20,7 +22,7 @@ export function MorphMark({ waiting }: { waiting: boolean }) {
           { at: 0, value: 0 },
           { at: LOOP_MS, value: 3 },
         ],
-        { iterations: Number.POSITIVE_INFINITY },
+        { iterations: LOOPS },
       ),
     )
     return () => clock.stopAnimation()
