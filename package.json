@@ -33,7 +33,7 @@
     "verify": "bun run lint && bun run guard && bun run check && bun run test"
   },
   "dependencies": {
-    "one": "3.14.0",
+    "one": "3.22.0",
     "typegpu": "0.12.7"
   },
   "devDependencies": {

@@ -39,8 +39,8 @@ together), then `.native` (all but the web), then the one without a suffix. `.we
 ## Known differences
 
 - **A page is laid over the home screen.** On iOS it is a transparent modal. A browser draws it after the home
-  screen in the same document, so `Screen` is positioned over whatever is there. The macOS host of One 3.14 cannot
-  draw a transparent modal, so `pageOver` makes it a card there.
+  screen in the same document, so `Screen` is positioned over whatever is there. The macOS host of One cannot
+  draw a transparent modal (last checked on 3.14), so `pageOver` makes it a card there.
 - **Haptics** do nothing in a browser.
 - **There is no canvas on Linux.** `Sketch` leaves an empty box there, and the splash is skipped.
 

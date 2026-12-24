@@ -8,10 +8,10 @@ comes from onemorph, without its showcases.
 
 ## Run it
 
-You need an Apple Silicon Mac, Xcode, [Bun](https://bun.sh) and the One CLI 3.14.0.
+You need an Apple Silicon Mac, Xcode, [Bun](https://bun.sh) and the One CLI 3.22.0.
 
 ```sh
-curl -fsSL https://onestack.dev/install.sh | ONE_VERSION=3.14.0 sh
+curl -fsSL https://onestack.dev/install.sh | ONE_VERSION=3.22.0 sh
 bun install
 bun run check          # once: it also writes the types of One, without which an editor shows errors
 bun run ios            # hot reload; also: bun run web, bun run macos

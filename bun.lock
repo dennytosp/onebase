@@ -5,7 +5,7 @@
     "": {
       "name": "onebase",
       "dependencies": {
-        "one": "3.14.0",
+        "one": "3.22.0",
         "typegpu": "0.12.7",
       },
       "devDependencies": {
@@ -86,7 +86,7 @@
 
     "bun-types": ["bun-types@1.5.0", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="],
 
-    "one": ["one@3.14.0", "", { "peerDependencies": { "typegpu": "0.12.7" }, "optionalPeers": ["typegpu"], "bin": { "one": "bin/one" } }, "sha512-OYVlg/WPhHCQTmQWVL1anjsGkBQ8uYrhJZPMhbxHSnC2MCbGDyk9bCRfeQZkgSph8GyDywTzXAc9G1OuPKoGFw=="],
+    "one": ["one@3.22.0", "", { "peerDependencies": { "typegpu": "0.12.7" }, "optionalPeers": ["typegpu"], "bin": { "one": "bin/one.js" } }, "sha512-dtBArtxKy4oX/LSFCbNJIre6+2jjDvCs5jGvPph1dYifRUUq75st5l9g9UfCvDMHOGHn+32yjvnaqswuocNDkQ=="],
 
     "tinyest": ["tinyest@0.3.4", "", {}, "sha512-81EcMHTCQ2IPweOGk9SpMgjbenR9ZJRsAE84btEv0DhvVKwhe7qBy28hWgatoXa9ppWzmtpHiJ+e86SiaAtY6w=="],
 
