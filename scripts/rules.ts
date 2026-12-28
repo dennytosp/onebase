@@ -15,8 +15,8 @@ const REACH: Record<string, readonly string[]> = {
   services: [],
   shared: ['#services', '#math'],
   features: ['#shared', '#services', '#math'],
-  // Home shows the other features: it alone reads their catalog, and wears the brand.
-  home: ['#shared', '#services', '#math', '#catalog', '#brand'],
+  // Home holds the tabs and wears the brand.
+  home: ['#shared', '#services', '#math', '#brand'],
 }
 
 /** Services, shared and every feature stay inside their own folder. */
@@ -44,7 +44,7 @@ export function checkPure(path: string, source: string) {
     .map((specifier) => `lib/ imports ${specifier}; keep it pure, or move it to hooks/`)
 }
 
-/** `act-card` from `ActCard`, `use-encore-screen` from `useEncoreScreen`. */
+/** `choice-row` from `ChoiceRow`, `use-tide-screen` from `useTideScreen`. */
 export function kebab(name: string) {
   return name
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
@@ -59,7 +59,7 @@ function stemOf(path: string) {
     .replace(/\.tsx?$/, '')
 }
 
-/** `encore-screen.tsx` draws, `use-encore-screen.ts` beside it decides. */
+/** `tide-screen.tsx` draws, `use-tide-screen.ts` beside it decides. */
 export function checkScreen(path: string, source: string, exists: Exists) {
   if (!/\.tsx$/.test(path) || path.startsWith('src/shared/')) return []
   const stem = stemOf(path)

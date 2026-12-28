@@ -50,7 +50,7 @@ describe('guard', () => {
   test('nobody climbs out of an island', () => {
     const hook = 'src/features/tide/hooks/use-tide.ts'
     expect(checkIsland(hook, "import { a } from '../data'")).toEqual([])
-    expect(checkIsland(hook, "import { a } from '../../encore/data'")).toHaveLength(1)
+    expect(checkIsland(hook, "import { a } from '../../other/data'")).toHaveLength(1)
     expect(
       checkIsland('src/shared/components/icon.tsx', "import { a } from '../theme/type'"),
     ).toEqual([])
@@ -67,11 +67,13 @@ describe('guard', () => {
     expect(checkIsland(feature, "import { a } from '#shared'")).toEqual([])
     expect(checkIsland(feature, "import { a } from '#services'")).toEqual([])
     expect(checkIsland(feature, "import { a } from '#home'")).toHaveLength(1)
-    expect(checkIsland(feature, "import { a } from '#catalog'")).toHaveLength(1)
-    expect(
-      checkIsland('src/features/home/home-screen.tsx', "import { a } from '#catalog'"),
-    ).toEqual([])
-    expect(checkIsland('src/shared/canvas/sketch.tsx', "import { a } from '#services'")).toEqual([])
+    expect(checkIsland(feature, "import { a } from '#brand'")).toHaveLength(1)
+    expect(checkIsland('src/features/home/home-screen.tsx', "import { a } from '#brand'")).toEqual(
+      [],
+    )
+    expect(checkIsland('src/shared/components/icon.tsx', "import { a } from '#services'")).toEqual(
+      [],
+    )
     expect(
       checkIsland('src/services/platform/haptics.ts', "import { a } from '#shared'"),
     ).toHaveLength(1)
@@ -79,7 +81,7 @@ describe('guard', () => {
 
   test('a file is kebab-case and named after what it exports', () => {
     expect(kebab('ActCard')).toBe('act-card')
-    expect(kebab('useEncoreScreen')).toBe('use-encore-screen')
+    expect(kebab('useTideScreen')).toBe('use-tide-screen')
     const card = 'src/features/tide/components/wave-card.tsx'
     expect(checkName(card, 'export function WaveCard() {}')).toEqual([])
     expect(checkName(card, 'export const WaveCard = memo(function WaveCard() {})')).toEqual([])

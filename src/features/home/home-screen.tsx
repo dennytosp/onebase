@@ -1,45 +1,23 @@
-import * as UI from 'one/ui'
-import { features } from '#catalog'
-import { below, Screen, space } from '#shared'
-import { FeatureCard } from './components/feature-card'
-import { HomeHeader } from './components/home-header'
-import { Splash } from './components/splash'
-import { CARD_GAP } from './lib/card'
+import { Mark } from './components/mark'
+import { Note } from './components/note'
+import { TabPage } from './components/tab-page'
+import { HOME_MARK } from './lib/splash'
 import { useHomeScreen } from './use-home-screen'
 
+/** The first tab, under the mark the launch flew here. An app replaces what is in it. */
 export function HomeScreen() {
-  const { grid, scrollY, splash, entrance } = useHomeScreen()
-
+  const screen = useHomeScreen()
   return (
-    <Screen>
-      <UI.Scroll scrollOffset={scrollY} style={{ flex: 1 }}>
-        {/* Inside the scroller: moved as a whole, iOS would add the safe area to it once more. */}
-        <div motion={entrance} style={{ transformOrigin: '50% 0' }}>
-          <HomeHeader count={features.length} waiting={splash.playing} />
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: `repeat(${grid.columns}, minmax(0, 1fr))`,
-              gap: CARD_GAP,
-              paddingInline: space.lg,
-              paddingBottom: below('bottom', 32),
-            }}
-          >
-            {features.map((feature, index) => (
-              <FeatureCard
-                key={feature.slug}
-                feature={feature}
-                index={index}
-                top={grid.top(index)}
-                scrollY={scrollY}
-              />
-            ))}
-          </div>
+    <TabPage
+      title={screen.title}
+      leading={
+        // Hidden while the launch mark is on its way, so two marks never show at once.
+        <div data-testid="home-mark" style={{ opacity: screen.landed ? 1 : 0 }}>
+          <Mark size={HOME_MARK} />
         </div>
-      </UI.Scroll>
-      {splash.playing ? (
-        <Splash time={splash.time} onDrawn={splash.start} onSkip={splash.skip} />
-      ) : null}
-    </Screen>
+      }
+    >
+      <Note text={screen.note} />
+    </TabPage>
   )
 }

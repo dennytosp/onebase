@@ -1,17 +1,36 @@
+/**
+ * A neutral starting point, not a design. Each app replaces these values with the ones its reference
+ * shows; keep the names, so every screen still reads one source. See docs/design.md.
+ *
+ * Colors are `light-dark()` pairs: the scheme decides, and switching it renders nothing.
+ */
 export const palette = {
-  ink: '#08080a',
-  coal: '#121216',
-  slate: '#1c1c22',
-  mist: 'rgba(255, 255, 255, 0.62)',
-  haze: 'rgba(255, 255, 255, 0.38)',
-  line: 'rgba(255, 255, 255, 0.12)',
-  veil: 'rgba(255, 255, 255, 0.08)',
-  white: '#ffffff',
+  /** Behind every screen. */
+  ground: 'light-dark(#ffffff, #0b0b0c)',
+  /** Cards, fields and grouped rows on the ground. */
+  surface: 'light-dark(#f2f2f4, #18181b)',
+  /** Text and icons. */
+  ink: 'light-dark(#0b0b0c, #f4f4f5)',
+  /** Secondary text. */
+  muted: 'light-dark(rgba(11, 11, 12, 0.56), rgba(244, 244, 245, 0.6))',
+  /** Hairlines between rows. */
+  line: 'light-dark(rgba(11, 11, 12, 0.1), rgba(244, 244, 245, 0.12))',
+  /** The one color that means "this is the action". */
+  accent: 'light-dark(#2f5bff, #5b7cff)',
 } as const
 
-export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 28 } as const
+/**
+ * The same colors as plain values, for what cannot read `light-dark()`: the launch screen, the app
+ * icon and the native tab bar.
+ */
+export const fixed = {
+  light: { ground: '#ffffff', ink: '#0b0b0c', accent: '#2f5bff' },
+  dark: { ground: '#0b0b0c', ink: '#f4f4f5', accent: '#5b7cff' },
+} as const
 
-export const radius = { sm: 10, md: 16, lg: 24, xl: 32, pill: 999 } as const
+export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 32 } as const
+
+export const radius = { sm: 8, md: 12, lg: 20, pill: 999 } as const
 
 export const safe = {
   top: 'env(safe-area-inset-top, 0px)',

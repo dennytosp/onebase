@@ -1,4 +1,4 @@
-import { palette } from '../shared/theme/tokens'
+import { fixed } from '../shared/theme/tokens'
 
 /**
  * Who this app is. Change it here and the home screen, the native projects, the windows and the
@@ -7,11 +7,10 @@ import { palette } from '../shared/theme/tokens'
 export const brand = {
   /** On the home screen, under the app icon and in the title of a window. */
   name: 'onebase',
-  /** Opens the app from a link: `onebase://encore`. */
+  /** Opens the app from a link: `onebase://settings`. */
   scheme: 'onebase',
   bundleId: 'com.dennytosp.onebase',
-  /** Behind the launch screen. The home screen has the same one, so the app opens without a flash. */
-  ground: palette.ink,
-  /** The three colors of the mark, from its upper left to its lower right. */
-  mark: ['#ffd166', '#ff5d8f', '#7b61ff'],
+  /** Behind the launch screen, in each scheme. The first screen has the same, so nothing flashes. */
+  ground: fixed.light.ground,
+  groundDark: fixed.dark.ground,
 } as const

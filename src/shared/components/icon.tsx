@@ -1,3 +1,4 @@
+import { palette } from '../theme/tokens'
 import { type IconName, icons } from './icons'
 
 type IconProps = {
@@ -14,7 +15,7 @@ type Glyph = { d: string; fill?: boolean; width?: number }
 export function Icon({
   name,
   size = 22,
-  color = '#ffffff',
+  color = palette.ink,
   solid = false,
   weight = 1.8,
 }: IconProps) {
@@ -27,12 +28,12 @@ export function Icon({
       height={size}
       viewBox="0 0 24 24"
       aria-hidden="true"
-      style={{ flexShrink: 0 }}
+      style={{ flexShrink: 0, color }}
     >
       <path
         d={glyph.d}
-        fill={painted ? color : 'none'}
-        stroke={color}
+        fill={painted ? 'currentColor' : 'none'}
+        stroke="currentColor"
         strokeWidth={glyph.width ?? weight}
         strokeLinecap="round"
         strokeLinejoin="round"
