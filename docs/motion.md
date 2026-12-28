@@ -1,68 +1,85 @@
 # Motion
 
+How to build what [design.md](design.md) asks for. Decide the transition first, then pick the driver.
+
+## Pick the transition
+
+| A page that                 | Gets                                                    |
+| --------------------------- | ------------------------------------------------------- |
+| Is one of the main areas    | A tab of `<Tabs />` in `routes/(tabs)`                  |
+| Goes deeper                 | `presentation: 'card'` on the `Stack`: the system push  |
+| Creates or picks something  | `presentation: 'sheet'` with `sheetAllowedDetents`      |
+| Must be finished or closed  | `presentation: 'fullScreenModal'`                       |
+| Grows out of a tapped photo | A morph over a `transparentModal`, written for that app |
+
+Add the page to `src/app/navigator.tsx` with its presentation. Look the options up in
+`.one/docs/components-Stack.md` and `components-Presentations.md`.
+
 ## Pick the driver
 
-| The motion                     | Use                                                  |
-| ------------------------------ | ---------------------------------------------------- |
-| Press feedback                 | CSS `:active`, already inside `Pressable`            |
-| A drag or a carousel           | `useSnapPan`, or `useGesture` writing a `Value`      |
-| Something tied to scrolling    | `scrollOffset` on `UI.Scroll`, then `useInterpolate` |
-| A state flipping on and off    | `useToggleValue(on)`                                 |
-| A shape becoming another shape | `Sketch` with the progress in `signals`              |
-| A card becoming its page       | `Screen hero={…}`, see below                         |
-| A picture becoming a detail    | `useHero` with `usePull`                             |
-| A button that did something    | `ActionButton`, `SwapIcon`, `RollingNumber`          |
-| Ambient loops                  | `Values.timeline`, stopped on unmount                |
+| The motion                     | Use                                                        |
+| ------------------------------ | ---------------------------------------------------------- |
+| Press feedback                 | CSS `:active`, already inside `Pressable`                  |
+| A drag                         | `useGesture` writing a `Value`, settled with `springTo`    |
+| Something tied to scrolling    | `scrollOffset` on `UI.Scroll`, then `useInterpolate`       |
+| A state flipping on and off    | `useToggleValue(on)`                                       |
+| A shape becoming another shape | `UI.Canvas` with the progress in a signal                  |
+| Ambient loops                  | `Values.timeline`, stopped on unmount and in Reduce Motion |
 
 ## Springs
 
-| Name     | Feels like            | For                            |
-| -------- | --------------------- | ------------------------------ |
-| `snap`   | Settled, no overshoot | Carousels, segments, sheets    |
-| `quick`  | Immediate             | Small controls                 |
-| `morph`  | Slight overshoot      | Shape changes, shared elements |
-| `heavy`  | Weight                | Full-screen surfaces           |
-| `arrive` | Calm, ends at an edge | A card growing into its page   |
-| `leave`  | The same, quicker     | The page going back            |
-| `pop`    | Bouncy                | Likes, badges, bubbles         |
-| `tumble` | Loose, unhurried      | Many things thrown at once     |
-| `slosh`  | Long and loose        | Liquid rocking after a shove   |
+| Name    | Feels like            | For                                   |
+| ------- | --------------------- | ------------------------------------- |
+| `snap`  | Settled, no overshoot | Carousels, segments, dragged sheets   |
+| `quick` | Immediate             | Small controls                        |
+| `morph` | Settled, like iOS     | Shape changes, shared elements        |
+| `heavy` | Weight                | Full-screen surfaces                  |
+| `pop`   | A little bounce       | A like, a badge, a count that arrives |
 
-Pass the release velocity on: `springTo(target, 'snap', velocity)`. A drag that loses its speed when the
-finger lifts feels broken, even at 120 fps.
+Retune them in `springs.ts` to the reference, so every screen keeps one tempo. Pass the release velocity on:
+`springTo(target, 'snap', velocity)`. A drag that loses its speed when the finger lifts feels broken, even at
+120 fps.
 
 ## Rules
 
-- **Everything can be interrupted.** A gesture starts by calling `stopAnimation()` and reading where
-  the value is now, not where it was going.
-- **One value, many outputs.** Derive every property of a transition from a single progress, so the
-  parts cannot drift apart.
+- **Everything can be interrupted.** A gesture starts by calling `stopAnimation()` and reading where the value
+  is now, not where it was going.
+- **One value, many outputs.** Derive every property of a transition from a single progress, so the parts cannot
+  drift apart.
 - **Edges resist.** Use `bounded()` past the first and last item.
-- **Haptics mark events.** A tick when the centered item changes, a thud when something lands. Never
-  on every frame.
-- **Enter slow, leave fast.** Exits take about two thirds of the entrance.
-- **Respect Reduce Motion.** Ambient loops read `useReducedMotion()` and stay still.
+- **Haptics mark events.** A tick when the chosen item changes, a thud when something lands. Never on every frame.
+- **Leave faster than you came.** Exits take about two thirds of the entrance.
+- **Respect Reduce Motion.** Ambient loops read `useReducedMotion()` and stay still; morphs become crossfades.
 
-## From a card to its page
+## Building a morph
 
-A card on the home screen calls `depart()` with its frame and its picture. The page that opens starts so small
-that the same picture in it lies exactly on the card, and one value, `arrival`, takes it from there to the full
-screen. Everything between the two ends is a straight line, so the pictures stay on each other the whole way.
+When a morph is the right answer, these keep it clean:
 
-A feature does two things for it: `cover` and `ratio` in `card.ts` name a picture the page shows first, and
-`hero` on `Screen` says in which frame. `BackButton` runs the same value back to 0. Opened by a link, the page is
-simply there and the button leads home.
+1. **One element travels.** Hide the source when the flight starts and reveal the target when it lands, so two
+   copies never show at once.
+2. **Measure both ends after layout.** The flight goes from the source's frame on screen to the target's frame,
+   read once the target page has laid out.
+3. **Match the geometry.** Corners, crop and aspect ratio change continuously; one progress value drives all of
+   them.
+4. **The way back is the same way.** Closing runs the progress back to 0 into the source's current frame, which
+   may have scrolled.
+5. **Interrupting turns it round.** A tap or a drag mid-flight reverses from where it is.
+
+## The launch
+
+The launch is the one morph the base ships. The still launch screen shows the mark; the home tab draws the same
+mark on the same spot, lets the still screen go, waits until its fade is over and flies its mark to the head of the
+home tab while the ground fades (`src/features/home/hooks/use-splash.ts`). The mark on the home tab stays hidden
+until the flying one has landed. Opened by a link to another tab, or with Reduce Motion on, the app simply appears.
 
 ## A canvas is one frame late
 
-`motion` follows a value at once. A canvas redraws in the frame after its signal changed. Moving the two
-together looks fine on a flick and wrong on a slow drag: the edge runs ahead of what it belongs to. Pick
-one of these, in this order:
+`motion` follows a value at once. A canvas redraws in the frame after its signal changed. Moving the two together
+looks fine on a flick and wrong on a slow drag: the edge runs ahead of what it belongs to. Pick one of these, in
+this order:
 
-1. **Draw it once and move the drawing.** Lay a static `Sketch` inside a clipping box and let `motion`
-   slide the box.
-2. **Draw everything that touches in one canvas.** The whole launch screen is one.
-3. **Let the rider wait.** `useInStep(value)` is a copy that changes in the frame in which the canvas
-   shows it.
+1. **Draw it once and move the drawing.** Put a still canvas in a clipping box and let `motion` move the box.
+2. **Draw everything that touches in one canvas.**
+3. **Let the rider wait** a frame, so it changes in the frame in which the canvas shows it.
 
 A canvas may still change color, weight or figures while `motion` moves it. Nobody can see those late.

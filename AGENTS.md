@@ -1,8 +1,12 @@
 # onebase
 
-The base for apps built with [One](https://onestack.dev) 3: motion, theme, UI parts, rules and tests, taken from
-onemorph. One code runs on iOS, the web and macOS. iOS comes first and sets the bar: 120 fps. Read
-[design](docs/design.md) before drawing anything.
+The base for apps built with [One](https://onestack.dev) 3: the system's tab bar over three empty tabs, a
+placeholder theme, named springs, rules and tests. One code runs on iOS, the web and macOS. iOS comes first and
+sets the bar: 120 fps. Read [design](docs/design.md) before drawing anything.
+
+**The owner's reference decides the look.** The values in `src/shared/theme` are placeholders to replace, and
+the code here is a base, not a template: do not copy screens, components or effects from this repo or from
+apps built on it. Build from the reference with One's native parts first.
 
 One 3 is not One 2, React Native or Vite. Look an API up in `.one/docs/` (created by `one dev` or
 `one check`) before using it.
@@ -25,10 +29,13 @@ One 3 is not One 2, React Native or Vite. Look an API up in `.one/docs/` (create
    pictures, no brands, no copied layouts.
 7. **`motion` rotations are radians.** Write `deg(45)` from `#shared`. CSS `transform` strings still
    take `deg`.
-8. **A screen has one hook.** `encore-screen.tsx` draws, `use-encore-screen.ts` beside it holds all of its logic
+8. **A screen has one hook.** `tide-screen.tsx` draws, `use-tide-screen.ts` beside it holds all of its logic
    and calls the other hooks. The screen itself calls nothing else, not even `useState`.
 9. **One code for every platform.** Lay out by the size of the window, never by the platform. A service of the
    device goes into `src/services/platform`, a part that must differ into `bar.macos.tsx` beside `bar.tsx`.
+10. **Native first.** Tabs are `<Tabs />`, deeper pages are the system push, creating and picking are sheets,
+    finishing is a modal. Morph only what becomes the hero of the next screen, such as a photo opening full
+    screen. Decide every transition before building the screens.
 
 Details: [architecture](docs/architecture.md), [platforms](docs/platforms.md), [motion](docs/motion.md),
 [performance](docs/performance.md), [adding a feature](docs/adding-a-feature.md).
@@ -36,8 +43,8 @@ Details: [architecture](docs/architecture.md), [platforms](docs/platforms.md), [
 ## Code style
 
 - TypeScript strict, no `any`, no non-null `!`. Biome formats; do not argue with it.
-- Files are kebab-case: `ActCard` lives in `act-card.tsx`, `useBoxOffice` in `use-box-office.ts`. One component
-  per file, named after it. Small private helpers may sit below it.
+- Files are kebab-case: `ChoiceRow` lives in `choice-row.tsx`, `useSettingsScreen` in
+  `use-settings-screen.ts`. One component per file, named after it. Small private helpers may sit below it.
 - Components take data and callbacks. Gestures and timing go in a `use*.ts` hook beside them.
 - Geometry and easing math are pure functions in `lib/`, with a unit test in `tests/unit`.
 - Props are types, not interfaces. Exports are named; only routes export a default.
@@ -49,14 +56,16 @@ Details: [architecture](docs/architecture.md), [platforms](docs/platforms.md), [
 
 ```text
 routes/                 one line per route, re-exporting a screen
-src/app/                brand.ts, navigator.tsx, catalog.ts: what ties the features into one app
+routes/(tabs)/          the tabs; _layout.tsx is the tab bar
+src/app/                brand.ts and navigator.tsx: what ties the features into one app
 src/app/brand.ts        name, ids and colors of the app; change it here only
 src/features/<slug>/    one folder per feature: <name>-screen.tsx, use-<name>-screen.ts, parts
-src/features/home/      the home screen and the launch; the one feature that reads the catalog
-src/shared/             components, motion, canvas and theme for every screen; knows no feature
+src/features/home/      the launch and the tabs; their screens are placeholders to replace
+src/shared/             press feedback, icons, springs and the placeholder theme; knows no feature
 src/services/platform/  the only place that knows what it runs on
 src/services/api/       requests to a server, added with the first one
-public/art/<slug>/      its artwork, made with scripts/art.ts
+scripts/mark.ts         writes the app icon and the launch screen from home/lib/mark.ts
+public/art/<slug>/      a feature's artwork, made with scripts/art.ts
 tests/                  *.one.test.ts opens screens, unit/ tests pure functions
 ```
 
@@ -68,10 +77,10 @@ bun run test:web       # the same screens in Chromium
 bun run ios:release    # compiled build on a simulator
 ```
 
-Look at the screen, drag it, interrupt it mid-animation, then measure it as described in
-[performance](docs/performance.md). One feature per pull request.
+Look at the screen on the release build, drag it, interrupt it mid-animation, record it and step through the
+frames, then measure it as described in [performance](docs/performance.md). One feature per pull request.
 
 ## Git
 
-- Conventional commits in English: `feat(encore): pull the card up into its page`.
+- Conventional commits in English: `feat(tide): open a photo from the grid`.
 - The repository owner is the only author. No co-author, sign-off or "generated with" lines.
