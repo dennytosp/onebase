@@ -3,11 +3,12 @@
  *
  *   bun scripts/credits.ts <credits.json>
  *
- * The list holds `{ file: "matinee/salt", photographer, url }` entries.
+ * The list holds `{ file: "tide/shore", photographer, url, license }` entries.
  */
+import { existsSync } from 'node:fs'
 import { Glob } from 'bun'
 
-type Credit = { file: string; photographer: string; url: string }
+type Credit = { file: string; photographer: string; url: string; license: string }
 
 const source = process.argv[2]
 if (!source) {
@@ -19,7 +20,8 @@ if (!source) {
 const drawn = /\/cover\.webp$/
 
 const shipped = new Set<string>()
-for await (const path of new Glob('**/*.webp').scan('public/art')) {
+const art = existsSync('public/art') ? new Glob('**/*.webp').scan('public/art') : []
+for await (const path of art) {
   if (!drawn.test(path)) shipped.add(path.replace(/(-blur|-mono|-thumb|-mini)?\.webp$/, ''))
 }
 
@@ -35,21 +37,17 @@ if (missing.length > 0) {
 }
 
 const rows = used.map(
-  ({ file, photographer, url }) => `| \`${file}\` | [${photographer}](${url}) |`,
+  ({ file, photographer, url, license }) =>
+    `| \`${file}\` | [${photographer}](${url}) | ${license} |`,
 )
 const text = `# Credits
 
-Photographs come from [Unsplash](https://unsplash.com) under the
-[Unsplash License](https://unsplash.com/license) and from [StockSnap](https://stocksnap.io), where
-they are released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The people in them
-have no connection to this project, and the names shown in the app are invented.
+Every photograph an app ships gets a row here: the file under \`public/art\`, the photographer and the page it
+came from, with its license. \`bun scripts/credits.ts\` writes the table from a list. The people in the
+photographs have no connection to this project.
 
-Pictures of space come from the [NASA image library](https://images.nasa.gov) and are used under its
-[media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). NASA does not endorse
-this project.
-
-| Picture | Photographer |
-| --- | --- |
+| Picture | Photographer | License |
+| --- | --- | --- |
 ${rows.join('\n')}
 `
 await Bun.write('CREDITS.md', text)
