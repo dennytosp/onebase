@@ -1,0 +1,12 @@
+/* The scheme every light-dark() pair reads. SchemeProvider sets t_light or t_dark on <html>. */
+:root {
+  color-scheme: light dark;
+}
+
+html.t_light {
+  color-scheme: light;
+}
+
+html.t_dark {
+  color-scheme: dark;
+}

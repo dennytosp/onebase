@@ -1,46 +1,57 @@
-import { useReducedMotion } from 'one'
-import { useValue, Values } from 'one/values'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { canDraw, releaseLaunch } from '#services'
-import { easeTo } from '#shared'
-import { SPLASH_MS } from '../lib/splash'
+import { usePathname, useReducedMotion, useSafeAreaInsets, useWindowSize } from 'one'
+import { useInterpolate, useValue } from 'one/values'
+import { useEffect, useMemo, useState } from 'react'
+import { releaseLaunch } from '#services'
+import { CLAMP, easeBetween, space } from '#shared'
+import { flight } from '../lib/splash'
+import { land, useLanded } from './use-landed'
 
-const loaded = Date.now()
-const LINEAR = [0, 0, 1, 1] as const
-let seen = false
+/**
+ * The still screen fades out over about a third of a second once it is let go. The mark flies only
+ * after that, so the still mark never shows beside the flying one.
+ */
+const REST = 450
+const FLIGHT = 480
 
-/** Plays once, when the home screen is the first thing the app shows. */
+/**
+ * The launch: the app draws the mark exactly where the still launch screen has it, lets the still
+ * one go, and flies its mark to its place on the home tab while the ground fades. Opened by a link
+ * to another tab, or with Reduce Motion on, the app simply appears.
+ */
 export function useSplash() {
-  const still = useReducedMotion()
-  const [playing, setPlaying] = useState(
-    () => !seen && !still && canDraw() && Date.now() - loaded < 3000,
+  const [first] = useState(usePathname())
+  const reduced = useReducedMotion()
+  const landed = useLanded()
+  const plays = first === '/' && !reduced && !landed
+
+  const { width, height } = useWindowSize()
+  const { top } = useSafeAreaInsets()
+  const path = useMemo(
+    () => flight({ width, height, top }, { left: space.xl, top: top + space.lg }),
+    [height, top, width],
   )
-  const time = useValue(playing ? 0 : 1)
 
-  const started = useRef(false)
-
-  /** Called with the first drawn frame, which looks exactly like the launch screen over it. */
-  const start = useCallback(() => {
-    if (started.current) return
-    started.current = true
-    seen = true
-    requestAnimationFrame(() => {
-      requestAnimationFrame(async () => {
-        releaseLaunch()
-        await time.setSource(Values.timing(1, { duration: SPLASH_MS, easing: LINEAR }))
-        if (time.get() >= 1) setPlaying(false)
-      })
-    })
-  }, [time])
+  const progress = useValue(0)
+  const dx = useInterpolate(progress, [0, 1], [path.dx, 0], CLAMP)
+  const dy = useInterpolate(progress, [0, 1], [path.dy, 0], CLAMP)
+  const scale = useInterpolate(progress, [0, 1], [1, path.scale], CLAMP)
+  const ground = useInterpolate(progress, [0.1, 0.8], [1, 0], CLAMP)
 
   useEffect(() => {
-    if (!playing) releaseLaunch()
-  }, [playing])
+    if (!plays) {
+      releaseLaunch()
+      land()
+      return
+    }
+    // The splash has been committed with the same mark the still screen shows: the still one can go.
+    // Not after a requestAnimationFrame: no frame is asked for while the still screen is up.
+    releaseLaunch()
+    let timer = setTimeout(() => {
+      progress.setSource(easeBetween(1, FLIGHT))
+      timer = setTimeout(land, FLIGHT + 32)
+    }, REST)
+    return () => clearTimeout(timer)
+  }, [plays, progress])
 
-  const skip = useCallback(async () => {
-    await time.setSource(easeTo(1, 450))
-    setPlaying(false)
-  }, [time])
-
-  return { playing, time, start, skip }
+  return { plays, box: path.box, motion: { translateX: dx, translateY: dy, scale }, ground }
 }

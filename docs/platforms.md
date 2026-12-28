@@ -7,7 +7,7 @@ once, and only what really differs gets a file of its own.
 | -------- | --------------- | ----------------------- | ----------------------------------------------------------- |
 | iOS      | `bun run ios`   | `bun run ios:release`   | Comes first. Smoothness is judged here                      |
 | Web      | `bun run web`   | `bun run web:release`   | Works, tested in Chromium with `bun run test:web`           |
-| macOS    | `bun run macos` | `bun run macos:release` | Works. A page opens without the home screen behind it       |
+| macOS    | `bun run macos` | `bun run macos:release` | Works. The tabs sit in the toolbar                          |
 | Others   |                 |                         | `bun run check` covers their types; nobody has run them yet |
 
 ## Where a difference goes
@@ -15,10 +15,10 @@ once, and only what really differs gets a file of its own.
 Take the first that is enough.
 
 1. **Nowhere.** Most differences are the size of the window. A layout is a pure function of width and height,
-   so it can answer for a phone and for a desktop: `homeGrid` puts more cards side by side, `encoreLayout` stops
-   growing its page and centers it. Never ask for the platform when you mean the size.
-2. **`src/services/platform/`** for a service of the device or a fact about the host: haptics, the launch screen,
-   how a page lies over another. The rest of the app calls a function and does not know what is behind it.
+   so it can answer for a phone and for a desktop: more columns side by side, a page that stops growing and
+   centers itself. Never ask for the platform when you mean the size.
+2. **`src/services/platform/`** for a service of the device or a fact about the host: haptics, how a page lies
+   over another. The rest of the app calls a function and does not know what is behind it.
 3. **A platform file** for a part that has to look or work differently. Put `bar.macos.tsx` beside `bar.tsx`, give
    both the same props and import `./bar`.
 
@@ -38,15 +38,16 @@ together), then `.native` (all but the web), then the one without a suffix. `.we
 
 ## Known differences
 
-- **A page is laid over the home screen.** On iOS it is a transparent modal. A browser draws it after the home
-  screen in the same document, so `Screen` is positioned over whatever is there. The macOS host of One cannot
-  draw a transparent modal (last checked on 3.14), so `pageOver` makes it a card there.
+- **The tab bar** is the system's own on iOS (Liquid Glass on iOS 26 and later) and Android, buttons in the
+  toolbar on the Mac, and `WebTabBar` on the web. Its tint takes a plain color, not a `light-dark()` pair.
+- **A page laid over another** with a transparent modal, as a morph needs, is not drawn by the macOS host of One
+  (last checked on 3.14): make it a card there, in `src/services/platform`.
 - **Haptics** do nothing in a browser.
-- **There is no canvas on Linux.** `Sketch` leaves an empty box there, and the splash is skipped.
+- **There is no canvas on Linux.**
 
 ## Adding a platform
 
 1. `bun run check` already covers it. Build it with `one build --target <platform>`.
 2. Add it to `runs` in `scripts/run.ts` and to `package.json`.
-3. Walk through every feature: open it from its card, use it, go back. Resize the window while a page is open.
+3. Walk through every tab and page: open it, use it, go back. Resize the window while a page is open.
 4. Write what you found into the tables above.

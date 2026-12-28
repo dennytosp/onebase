@@ -1,24 +1,19 @@
-import { Stack, usePathname } from 'one'
-import { useEffect, useState } from 'react'
+import { Stack } from 'one'
 import { brand } from '#brand'
-import { features } from '#catalog'
-import { holdLaunch, pageOver, releaseLaunch } from '#services'
+import { holdLaunch } from '#services'
+import '../shared/theme/app.css'
 
+// The home tab lets the still launch screen go once it has drawn the same mark over it.
 holdLaunch()
 
-/** The home screen with the features over it. The root layout of every platform draws this. */
+/**
+ * The tabs, with every page an app adds over them. Pages are pushed, raised as sheets or shown
+ * as modals by the system; see "Pick the transition" in docs/motion.md.
+ */
 export function Navigator() {
-  const [first] = useState(usePathname())
-  useEffect(() => {
-    // Home lets go of the launch screen itself, once its splash has been drawn.
-    if (first !== '/') requestAnimationFrame(releaseLaunch)
-  }, [first])
-
   return (
     <Stack screenOptions={{ headerShown: false, title: brand.name }}>
-      {features.map(({ slug, title }) => (
-        <Stack.Screen key={slug} name={slug} options={{ ...pageOver, title }} />
-      ))}
+      <Stack.Screen name="(tabs)" />
     </Stack>
   )
 }

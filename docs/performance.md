@@ -10,7 +10,7 @@ checks, so never judge smoothness there.
    JavaScript, so keep it for what the operators cannot say.
 3. Blur ahead of time. `scripts/art.ts` writes a blurred copy of every picture. Live blur is for glass
    over moving content, at most two surfaces on screen.
-4. Keep a `Sketch` as small as the shape it draws. Build paints once with `lazy()`.
+4. Keep a canvas as small as the shape it draws, and build its paints once.
 5. Ship artwork near its display size. Guard rejects files above 400 KB.
 6. Long lists use `UI.VirtualList`. Carousels mount only the cards that can be seen.
 7. Clip with `overflow: hidden` and a radius on one wrapper, not on every child.
