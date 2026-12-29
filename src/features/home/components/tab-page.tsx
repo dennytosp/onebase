@@ -21,7 +21,9 @@ export function TabPage({ title, leading, children }: TabPageProps) {
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: space.md }}>
         {leading}
-        <h1 style={{ ...type.title, color: palette.ink }}>{title}</h1>
+        <h1 data-testid="tab-title" style={{ ...type.title, color: palette.ink }}>
+          {title}
+        </h1>
       </div>
       {children}
     </main>

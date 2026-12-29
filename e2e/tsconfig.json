@@ -1,0 +1,2 @@
+// Drives the compiled app from outside, so it checks against the e2e types, not One's.
+{ "extends": "../scripts/tsconfig.json", "include": ["./**/*.ts", "../e2e.config.ts"] }

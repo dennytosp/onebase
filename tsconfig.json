@@ -4,6 +4,8 @@
     "node_modules",
     "scripts",
     "tests/unit",
+    "e2e",
+    "e2e.config.ts",
     ".one/native",
     "dist",
     "web.d.ts",

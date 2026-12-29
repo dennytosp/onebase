@@ -67,6 +67,7 @@ src/services/api/       requests to a server, added with the first one
 scripts/mark.ts         writes the app icon and the launch screen from home/lib/mark.ts
 public/art/<slug>/      a feature's artwork, made with scripts/art.ts
 tests/                  *.one.test.ts opens screens, unit/ tests pure functions
+e2e/                    *.e2e.ts drives the compiled iOS app from outside: launch, tab bar, settings
 ```
 
 ## Before you open a pull request
@@ -75,6 +76,7 @@ tests/                  *.one.test.ts opens screens, unit/ tests pure functions
 bun run verify         # lint, guard, types for all platforms, unit and screen tests
 bun run test:web       # the same screens in Chromium
 bun run ios:release    # compiled build on a simulator
+bun run e2e            # end-to-end on that build, locators only, no model
 ```
 
 Look at the screen on the release build, drag it, interrupt it mid-animation, record it and step through the
