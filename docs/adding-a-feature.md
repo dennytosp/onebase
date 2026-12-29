@@ -25,6 +25,8 @@
 
 7. **Test it.** Unit tests for the math in `lib/`, and a `tests/<slug>.one.test.ts` that opens the route and walks
    its main path. The headless lanes do not draw the system tab bar; a test that taps it runs on `web` or `ios`.
+   What only the compiled app shows (the system's bars, the launch, a sheet) goes in `e2e/<slug>.e2e.ts`, written
+   with `getByRole`, `getByTestId` and `expect`, never `agent.act`: a run must not need a model.
 8. **Walk through every state** of [design.md](design.md): empty, loading, error, long text, light and dark, the
    smallest and the largest phone, a desktop window with `bun run web` and `bun run macos`.
 9. **Check it by hand on a release build:** drag fast, drag slowly, reverse mid-flight, tap twice, turn Reduce

@@ -18,9 +18,11 @@ bun run ios            # hot reload; also: bun run web, bun run macos
 bun run ios:release    # compiled build, the one to judge smoothness on; also for web and macos
 bun run verify         # lint, guard, types and tests
 bun run test:web       # the screen tests in Chromium
+bun run e2e            # end-to-end on the compiled iOS build, through the system's own tab bar
 ```
 
-Set `ONEBASE_SIM` to a simulator UDID to choose the device.
+Set `ONEBASE_SIM` to a simulator name or UDID to choose the device; `bun run e2e` uses an iPhone 17 Pro without it.
+The end-to-end tests use [e2e](https://e2e.com) with locators only, so they call no model and need no key.
 
 VS Code recommends the extension _TypeScript 7_ for this repo. With it the editor uses the same TypeScript as
 `bun run check`, which is several times faster here than the one built into VS Code. It also works without.
