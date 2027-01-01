@@ -34,7 +34,7 @@ describe('guard', () => {
     expect(checkHost('src/services/platform/haptics.ts', haptics)).toEqual([])
     expect(checkHost('src/features/tide/components/bar.ios.tsx', haptics)).toEqual([])
     expect(
-      checkHost('src/features/home/home-screen.tsx', "process.env.ONE_PLATFORM === 'web'"),
+      checkHost('src/features/tide/tide-screen.tsx', "process.env.ONE_PLATFORM === 'web'"),
     ).toHaveLength(1)
     // The types of One are not the device.
     expect(checkHost('src/shared/components/icon.tsx', 'style?: One.CSSProperties')).toEqual([])
@@ -66,11 +66,7 @@ describe('guard', () => {
     const feature = 'src/features/tide/use-tide-screen.ts'
     expect(checkIsland(feature, "import { a } from '#shared'")).toEqual([])
     expect(checkIsland(feature, "import { a } from '#services'")).toEqual([])
-    expect(checkIsland(feature, "import { a } from '#home'")).toHaveLength(1)
     expect(checkIsland(feature, "import { a } from '#brand'")).toHaveLength(1)
-    expect(checkIsland('src/features/home/home-screen.tsx', "import { a } from '#brand'")).toEqual(
-      [],
-    )
     expect(checkIsland('src/shared/components/icon.tsx', "import { a } from '#services'")).toEqual(
       [],
     )

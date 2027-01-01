@@ -1,10 +1,10 @@
-# onebase
+# kraft
 
-A base for smooth apps built with [One](https://onestack.dev): one code for iOS, the web and macOS.
+An app for people who love art, fashion and things made by hand, built on [One](https://onestack.dev) from the
+onebase base: one code for iOS, the web and macOS. Look at works, keep them in a paper bag, follow drops, swap with
+people in the same room and talk with makers. No server: everything you keep stays on your phone.
 
-It holds what every new app needs before its first screen and nothing more: the system's tab bar over three
-empty tabs, light and dark, named springs, a neutral theme to replace, and the rules, guides and tests that keep
-an app at full speed. The look of each app comes from its own reference, not from here.
+Read [kraft](docs/kraft.md) for the story, the screens and the transitions.
 
 ## Run it
 
@@ -29,29 +29,30 @@ VS Code recommends the extension _TypeScript 7_ for this repo. With it the edito
 
 ## What is inside
 
-| Path                | What it is                                                          |
-| ------------------- | ------------------------------------------------------------------- |
-| `src/app`           | Name, ids and colors of the app, and the navigator                  |
-| `src/features/home` | The launch and three tabs: Home, Explore and Settings, placeholders |
-| `src/shared`        | Press feedback, icons, named springs and the placeholder theme      |
-| `src/services`      | Services of the device and what differs per platform; later, APIs   |
-| `scripts`           | Run on a platform, guard the rules, draw the mark, prepare artwork  |
-| `tests`             | Screens opened and walked through, and the pure math                |
+| Path           | What it is                                                         |
+| -------------- | ------------------------------------------------------------------ |
+| `src/app`      | Name, ids and colors of the app, and the navigator                 |
+| `src/features` | Welcome, Gallery, a work, Drops, Nearby, Chat and Bag              |
+| `src/shared`   | Press feedback, icons, named springs and the placeholder theme     |
+| `src/services` | Services of the device and what differs per platform; later, APIs  |
+| `scripts`      | Run on a platform, guard the rules, draw the mark, prepare artwork |
+| `tests`        | Screens opened and walked through, and the pure math               |
 
-## Start an app from it
+## Where things are
 
-1. Copy the folder without `.git`, `.one` and `node_modules`.
-2. Change `src/app/brand.ts`: name, link scheme and bundle id. The home screen, the native projects, the windows
-   and the scripts follow. The name in `package.json` is yours too.
-3. Set the look from your reference: `src/shared/theme/tokens.ts`, `type.ts` and `src/shared/motion/springs.ts`.
-4. Draw your own mark in `src/features/home/lib/mark.ts` and run `bun scripts/mark.ts`: it writes the app icon
-   and the launch screen, and the launch flies the same mark to the home tab.
-5. Rename the tabs in `src/features/home/tabs.ts`, then [add your first feature](docs/adding-a-feature.md).
+1. `src/app/brand.ts`: name, link scheme and bundle id; `src/app/tabs.ts`: the five tabs.
+2. The look: `src/shared/theme/tokens.ts` (kraft, paper, ink, red), `type.ts` (Anton, Space Mono) and the fonts
+   beside them; named springs in `src/shared/motion/springs.ts`.
+3. The seal is drawn in `src/shared/theme/mark.ts`; `bun scripts/mark.ts` writes the app icon and the launch screen.
+4. Pictures and their manifest are in `public/art/kraft`, credited in [CREDITS.md](CREDITS.md); the app reads them
+   through `src/services/library`.
+5. To add a screen, [add a feature](docs/adding-a-feature.md).
 
 ## Documents
 
 |                                              |                                                    |
 | -------------------------------------------- | -------------------------------------------------- |
+| [kraft](docs/kraft.md)                       | The story, the flow and the low cost design        |
 | [Design](docs/design.md)                     | Order of work, what to animate, common mistakes    |
 | [Architecture](docs/architecture.md)         | Layers, folders and who may import whom            |
 | [Platforms](docs/platforms.md)               | One code everywhere, and where a difference goes   |
@@ -62,3 +63,10 @@ VS Code recommends the extension _TypeScript 7_ for this repo. With it the edito
 The code is under the [MIT License](LICENSE). Photographs an app adds keep their own license and are credited
 in [CREDITS.md](CREDITS.md). Working with a coding agent? Start it at
 [AGENTS.md](AGENTS.md).
+
+## kraft in this worktree
+
+Gallery, Drops, Nearby, Chat and Bag, plus a maker's page (follow, message), Make (camera or a picture from the
+library or the bag, a 4:5 crop with drag and pinch, four inks, print to the gallery) and chat that sends works
+from the bag. See [docs/kraft.md](docs/kraft.md). `e2e/01-welcome` to `e2e/07-bag` drive every action on the
+compiled iOS app in order; the camera itself needs a real phone.

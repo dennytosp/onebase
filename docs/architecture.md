@@ -17,8 +17,8 @@ routes/<page>/index.tsx ─┴─► src/features/<slug>/<name>-screen.tsx   dra
                                         one            one
 ```
 
-Arrows point at what a layer may import. Nothing points back up. `src/features/home` holds the tabs; it is a
-feature like the others and may also read `#brand`.
+Arrows point at what a layer may import. Nothing points back up. `src/app` holds the tabs and the
+stages laid over every screen (the bag cover, an opened work); features stay islands.
 
 ## Layers
 
@@ -78,6 +78,6 @@ That split keeps a drag at zero renders while the screen stays ordinary React.
 
 ## Aliases
 
-`#brand`, `#home`, `#shared`, `#services` and `#math` come from `imports` in `package.json`, so One, Bun and
+`#brand`, `#shared`, `#services` and `#math` come from `imports` in `package.json`, so One, Bun and
 TypeScript agree on them without a plugin. `#math` is the pure part of shared, the only one a `lib/` folder of a
 feature may import. `bun run guard` holds each folder to the aliases in the table of layers.

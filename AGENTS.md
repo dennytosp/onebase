@@ -60,11 +60,12 @@ routes/(tabs)/          the tabs; _layout.tsx is the tab bar
 src/app/                brand.ts and navigator.tsx: what ties the features into one app
 src/app/brand.ts        name, ids and colors of the app; change it here only
 src/features/<slug>/    one folder per feature: <name>-screen.tsx, use-<name>-screen.ts, parts
-src/features/home/      the launch and the tabs; their screens are placeholders to replace
+src/app/                also the tab list (tabs.ts), the bag cover over the launch and the opened work's host
+src/features/<slug>/    welcome, gallery, work, drops, nearby, chat, bag: see docs/kraft.md
 src/shared/             press feedback, icons, springs and the placeholder theme; knows no feature
 src/services/platform/  the only place that knows what it runs on
 src/services/api/       requests to a server, added with the first one
-scripts/mark.ts         writes the app icon and the launch screen from home/lib/mark.ts
+scripts/mark.ts         writes the app icon and the launch screen from shared/theme/mark.ts
 public/art/<slug>/      a feature's artwork, made with scripts/art.ts
 tests/                  *.one.test.ts opens screens, unit/ tests pure functions
 e2e/                    *.e2e.ts drives the compiled iOS app from outside: launch, tab bar, settings

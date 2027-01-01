@@ -1,36 +1,40 @@
 /**
- * A neutral starting point, not a design. Each app replaces these values with the ones its reference
- * shows; keep the names, so every screen still reads one source. See docs/design.md.
- *
- * Colors are `light-dark()` pairs: the scheme decides, and switching it renders nothing.
+ * kraft: the inside of a paper bag, ink stamped on it, a receipt, and the pale sky seen out of its mouth.
+ * One scheme on purpose: the bag is the brand, and it does not turn dark.
  */
 export const palette = {
-  /** Behind every screen. */
-  ground: 'light-dark(#ffffff, #0b0b0c)',
-  /** Cards, fields and grouped rows on the ground. */
-  surface: 'light-dark(#f2f2f4, #18181b)',
-  /** Text and icons. */
-  ink: 'light-dark(#0b0b0c, #f4f4f5)',
-  /** Secondary text. */
-  muted: 'light-dark(rgba(11, 11, 12, 0.56), rgba(244, 244, 245, 0.6))',
-  /** Hairlines between rows. */
-  line: 'light-dark(rgba(11, 11, 12, 0.1), rgba(244, 244, 245, 0.12))',
-  /** The one color that means "this is the action". */
-  accent: 'light-dark(#2f5bff, #5b7cff)',
+  /** The sky out of the bag: behind every screen of content. */
+  ground: '#f4f0e8',
+  /** Receipts, fields and the chat composer: whiter than the sky, like till paper. */
+  paper: '#fbf9f4',
+  /** The bag itself. */
+  kraft: '#c9a37b',
+  /** The walls of the bag turned away from the light. */
+  kraftShade: '#a8825c',
+  /** The rim of the bag, catching the light. */
+  kraftLight: '#dcbf98',
+  /** Text and icons: the black of the stamps. */
+  ink: '#16130f',
+  /** Secondary text on paper and sky. */
+  muted: 'rgba(22, 19, 15, 0.58)',
+  /** Hairlines, perforations, the dashes of a receipt. */
+  line: 'rgba(22, 19, 15, 0.14)',
+  /** The stamped red: what is new, what counts down, what is yours. */
+  red: '#b3191b',
+  /** Text on red and on ink. */
+  onInk: '#fbf9f4',
 } as const
 
-/**
- * The same colors as plain values, for what cannot read `light-dark()`: the launch screen, the app
- * icon and the native tab bar.
- */
+/** For what cannot read CSS: the launch screen, the app icon and the native tab bar. */
 export const fixed = {
-  light: { ground: '#ffffff', ink: '#0b0b0c', accent: '#2f5bff' },
-  dark: { ground: '#0b0b0c', ink: '#f4f4f5', accent: '#5b7cff' },
+  light: { ground: '#c9a37b', ink: '#16130f', accent: '#b3191b' },
+  dark: { ground: '#c9a37b', ink: '#16130f', accent: '#b3191b' },
 } as const
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 32 } as const
 
-export const radius = { sm: 8, md: 12, lg: 20, pill: 999 } as const
+/** Paper has corners: small radii, never round cards. */
+export const radius = { sm: 4, md: 8, lg: 14, pill: 999 } as const
 
 export const safe = {
   top: 'env(safe-area-inset-top, 0px)',

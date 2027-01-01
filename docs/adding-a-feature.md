@@ -9,7 +9,7 @@
 4. **Create the folder** `src/features/<slug>` with `<name>-screen.tsx`, `use-<name>-screen.ts` and what it needs
    of `components/`, `hooks/`, `lib/`, `data.ts` and `theme.ts`. All logic starts in the hook; the screen calls it
    and draws.
-5. **Add the route.** A tab goes in `routes/(tabs)/` and in `src/features/home/tabs.ts`. Any other page gets
+5. **Add the route.** A tab goes in `routes/(tabs)/` and in `src/app/tabs.ts`. Any other page gets
    `routes/<slug>/index.tsx`:
 
    ```tsx

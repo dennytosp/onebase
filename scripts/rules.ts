@@ -15,8 +15,6 @@ const REACH: Record<string, readonly string[]> = {
   services: [],
   shared: ['#services', '#math'],
   features: ['#shared', '#services', '#math'],
-  // Home holds the tabs and wears the brand.
-  home: ['#shared', '#services', '#math', '#brand'],
 }
 
 /** Services, shared and every feature stay inside their own folder. */
@@ -24,7 +22,7 @@ export function checkIsland(path: string, source: string) {
   const match = path.match(/^src\/(services|shared|features\/([^/]+))(?=\/)/)
   if (!match) return []
   const island = match[0]
-  const kind = match[2] === 'home' ? 'home' : match[2] ? 'features' : (match[1] ?? '')
+  const kind = match[2] ? 'features' : (match[1] ?? '')
   const reach = REACH[kind] ?? []
   const depth = path.split('/').length - island.split('/').length - 1
   return importsOf(source).flatMap((specifier) => {

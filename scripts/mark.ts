@@ -1,5 +1,5 @@
 /**
- * Writes every file made from the mark, "1b", whose strokes are in src/features/home/lib/mark.ts:
+ * Writes every file made from the mark, a paper bag, whose strokes are in src/shared/theme/mark.ts:
  *
  *   bun scripts/mark.ts
  *
@@ -7,7 +7,7 @@
  * launch screen in each scheme). Needs rsvg-convert. Look at the icon at 60 px after a change.
  */
 import { $ } from 'bun'
-import { MARK } from '../src/features/home/lib/mark'
+import { MARK } from '../src/shared/theme/mark'
 import { fixed } from '../src/shared/theme/tokens'
 
 const { size: SIZE, stroke, strokes } = MARK
@@ -20,14 +20,14 @@ function glyph(color: string) {
 const svg = (body: string, background?: string) =>
   [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">`,
-    '<title>onebase</title>',
+    '<title>kraft</title>',
     background ? `<rect width="${SIZE}" height="${SIZE}" fill="${background}"/>` : '',
     body,
     '</svg>\n',
   ].join('')
 
-await Bun.write('assets/icon.svg', svg(glyph(fixed.dark.ink), fixed.dark.ground))
-await Bun.write('assets/mark.svg', svg(glyph(fixed.light.ink)))
-await Bun.write('assets/mark-dark.svg', svg(glyph(fixed.dark.ink)))
+await Bun.write('assets/icon.svg', svg(glyph(fixed.light.accent), fixed.light.ground))
+await Bun.write('assets/mark.svg', svg(glyph(fixed.light.accent)))
+await Bun.write('assets/mark-dark.svg', svg(glyph(fixed.dark.accent)))
 await $`rsvg-convert -w ${SIZE} -h ${SIZE} assets/icon.svg -o assets/icon.png`
 console.log('wrote assets/icon.svg, icon.png, mark.svg, mark-dark.svg')

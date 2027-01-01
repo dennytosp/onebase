@@ -1,1 +1,1 @@
-export { HomeScreen as default } from '#home'
+export { GalleryScreen as default } from '../../src/features/gallery'

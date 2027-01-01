@@ -1,12 +1,21 @@
-/* The scheme every light-dark() pair reads. SchemeProvider sets t_light or t_dark on <html>. */
+/* kraft has one scheme: the bag does not turn dark. */
 :root {
-  color-scheme: light dark;
-}
-
-html.t_light {
   color-scheme: light;
 }
 
-html.t_dark {
-  color-scheme: dark;
+@font-face {
+  font-family: Anton;
+  src: url("./fonts/Anton-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-weight: 400;
+  src: url("./fonts/SpaceMono-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-weight: 700;
+  src: url("./fonts/SpaceMono-Bold.ttf") format("truetype");
 }

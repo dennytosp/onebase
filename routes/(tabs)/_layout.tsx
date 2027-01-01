@@ -1,1 +1,1 @@
-export { HomeTabs as default } from '#home'
+export { KraftTabs as default } from '../../src/app/kraft-tabs'
