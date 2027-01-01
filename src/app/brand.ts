@@ -6,11 +6,11 @@ import { fixed } from '../shared/theme/tokens'
  */
 export const brand = {
   /** On the home screen, under the app icon and in the title of a window. */
-  name: 'onebase',
-  /** Opens the app from a link: `onebase://settings`. */
-  scheme: 'onebase',
-  bundleId: 'com.dennytosp.onebase',
-  /** Behind the launch screen, in each scheme. The first screen has the same, so nothing flashes. */
+  name: 'kraft',
+  /** Opens the app from a link: `kraft://drops`. */
+  scheme: 'kraft',
+  bundleId: 'com.dennytosp.kraft',
+  /** The launch screen is the closed bag; the first frame the app draws is the same kraft. */
   ground: fixed.light.ground,
   groundDark: fixed.dark.ground,
 } as const

@@ -2,8 +2,7 @@
  * Rules a linter cannot express. Run with `bun run guard`; CI runs it too.
  *
  * 1. No source file is longer than 250 lines.
- * 2. A feature imports only from #shared, #services, One and its own folder; home may also read
- *    #brand.
+ * 2. A feature imports only from #shared, #services, One and its own folder.
  * 3. #shared imports only #services, and #services imports no alias: neither knows the app.
  * 4. A screen calls one hook, use<Name>Screen from use-<name>-screen.ts beside it, and nothing else.
  * 5. Only src/services/platform and files such as bar.macos.tsx know which platform they run on.

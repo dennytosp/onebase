@@ -13,6 +13,9 @@ export default {
   native: {
     app: {
       ios: { bundleId: brand.bundleId },
+      imagePicker: {
+        camera: 'Take a picture to print and post in your bag.',
+      },
       splash: {
         source: 'assets/mark.svg',
         backgroundColor: brand.ground,

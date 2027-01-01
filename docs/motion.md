@@ -67,10 +67,11 @@ When a morph is the right answer, these keep it clean:
 
 ## The launch
 
-The launch is the one morph the base ships. The still launch screen shows the mark; the home tab draws the same
-mark on the same spot, lets the still screen go, waits until its fade is over and flies its mark to the head of the
-home tab while the ground fades (`src/features/home/hooks/use-splash.ts`). The mark on the home tab stays hidden
-until the flying one has landed. Opened by a link to another tab, or with Reduce Motion on, the app simply appears.
+The launch screen is a shut paper bag with the seal on it (`assets/mark.svg`). The app draws the same shut bag on
+the same spot (`src/app/bag-cover.tsx`), lets the still screen go, and parts the four walls onto the gallery. Signed
+out, it hands over to the welcome, whose walls are the same walls: nothing moves at the seam. Signing in shuts the
+cover again and parts it on the gallery; closing the bag in the Bag tab does the reverse. With Reduce Motion on the
+screens simply appear. The full story is in [kraft](kraft.md).
 
 ## A canvas is one frame late
 
